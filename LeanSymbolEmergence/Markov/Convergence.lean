@@ -157,6 +157,14 @@ lemma exists_minorization_of_pos [Nonempty α] {P : Matrix α α K} (hpos : ∀ 
   rw [lt_inf'_iff]
   exact fun x _ => hpos x y
 
+/-- **Uniqueness of the stationary distribution** of a strictly positive kernel. -/
+theorem IsStationary.unique_of_pos {P : Matrix α α K} (hP : P ∈ rowStochastic K α)
+    (hpos : ∀ x y, 0 < P x y) {π π' : α → K} (hπ : IsPMF π) (hπ' : IsPMF π')
+    (hstat : IsStationary π P) (hstat' : IsStationary π' P) : π = π' := by
+  have := hπ.nonempty
+  obtain ⟨m, hm, hm'⟩ := exists_minorization_of_pos hpos
+  exact IsStationary.unique_of_minorization hP hm hm' hπ hπ' hstat hstat'
+
 /-- A stochastic kernel maps distributions to distributions; the `n`-step total
 variation distance to a stationary distribution is non-increasing in `n`. -/
 lemma tvDist_vecMul_pow_antitone {P : Matrix α α K} (hP : P ∈ rowStochastic K α)

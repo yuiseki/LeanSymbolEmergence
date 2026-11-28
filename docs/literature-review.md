@@ -177,3 +177,23 @@ Checked 2026-11-28.
 
 The decision not to depend on or4nge19/MCMC should be revisited if spectral-gap or
 mixing-time statements are needed.
+
+## Mathematics outside the symbol emergence literature
+
+Factor graphs, Markov random fields, Gibbs sampling, factorized Metropolis–Hastings,
+distributed data fusion, forward–backward smoothing and perturbation bounds for Markov
+chains are standard. `docs/related-mathematics.md` lists the sources checked and what
+each states. Two points matter for how results here are described:
+
+- The unanimous acceptance rule is the factorized Metropolis–Hastings acceptance of
+  Banterle et al. (2019) and Cornish et al. (2019); its reversibility and the fact that
+  it accepts less often than Metropolis–Hastings are stated there. The published
+  `N`-agent naming game (Inukai et al. 2023) is recursive and always has a single
+  listener deciding; we found no naming-game paper with unanimous acceptance, after a
+  short search that does not establish that none exists.
+- Lean formalizations of Gibbs invariance for sweeps, of the forward–backward
+  identities and of Markov properties of Gibbs fields exist in
+  `facebookresearch/atlas-lean`. This project does not depend on it (its licence text
+  carries an additional restriction, and its setting is different), and does not claim
+  those results as new formalizations. Convergence of covering sweeps and the
+  decentralized updates were not found there.

@@ -95,6 +95,30 @@ def splitB : State W LA LB ≃ LB × (W × LA) where
   left_inv _ := rfl
   right_inv _ := rfl
 
+/-- The marginal distribution of the shared sign. -/
+def margSign (μ : State W LA LB → K) : W → K := fun w => ∑ a, ∑ b, μ (w, a, b)
+
+omit [DecidableEq W] [DecidableEq LA] [DecidableEq LB] in
+/-- Forgetting the private states does not increase total variation distance. -/
+theorem tvDist_margSign_le (μ ν : State W LA LB → K) :
+    tvDist (margSign μ) (margSign ν) ≤ tvDist μ ν := by
+  unfold tvDist
+  refine div_le_div_of_nonneg_right ?_ zero_le_two
+  calc ∑ w, |margSign μ w - margSign ν w|
+      = ∑ w, |∑ a, ∑ b, (μ (w, a, b) - ν (w, a, b))| := by
+        simp only [margSign, sum_sub_distrib]
+    _ ≤ ∑ w, ∑ a, ∑ b, |μ (w, a, b) - ν (w, a, b)| :=
+        sum_le_sum fun w _ => (abs_sum_le_sum_abs _ _).trans
+          (sum_le_sum fun a _ => abs_sum_le_sum_abs _ _)
+    _ = ∑ x, |μ x - ν x| := by simp only [Fintype.sum_prod_type]
+
+/-- If the joint law of sign and private states converges, so does the law of the
+sign. -/
+theorem tendsto_tvDist_margSign {μ : ℕ → State W LA LB → ℝ} {π : State W LA LB → ℝ}
+    (h : Tendsto (fun n => tvDist (μ n) π) atTop (𝓝 0)) :
+    Tendsto (fun n => tvDist (margSign (μ n)) (margSign π)) atTop (𝓝 0) :=
+  squeeze_zero (fun _ => tvDist_nonneg _ _) (fun n => tvDist_margSign_le (μ n) π) h
+
 namespace Game
 
 variable (G : Game K W LA LB)

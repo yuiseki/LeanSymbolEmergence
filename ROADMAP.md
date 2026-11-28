@@ -42,5 +42,31 @@ of work and the intent.
 - Priority 11: limits, impossibility results and counterexamples. Proved so far are
   listed in the ledger; open: zero likelihoods, approximate local inference.
 
+## Second mission: towards spatially explicit collective world models
+
+Goal: under stated assumptions, agents with partial and uncertain observations of a
+finite spatial domain form and update, by local state updates and local communication,
+a global posterior that agrees with centralized Bayesian inference; and the conditions
+under which this fails.
+
+- Consolidation (done): propose–accept kernels, factorized acceptance, cancellation of
+  untouched factors, the cause of the two-copy failure. See `docs/consolidation.md`.
+- Signs and meanings (done): dictionaries sampled, object-wise utterances, posterior
+  prediction through the shared sign.
+- Factorized spatial inference (done): factors with scopes, Markov blankets, local Gibbs
+  and Metropolis–Hastings, decentralized updates by factor owners, convergence of
+  covering sweeps, a coupled grid.
+- Communication graphs (next): graphs as objects; a protocol that evaluates every factor
+  once on graphs with cycles; impossibility on disconnected graphs.
+- Provenance (next): evidence identifiers, deduplicated fusion, derived and synthetic
+  observations.
+- Time (next): trajectories, forward–backward smoothing, prediction, loss of spatial
+  factorization under dynamics.
+- Hard constraints (next): supports, restricted chains, disconnection under local
+  updates and its repair by block updates.
+- Approximate kernels (next): perturbation bounds, applied to the recursive naming game
+  with finitely many inner iterations.
+- An integrated demonstrator combining the above on one model.
+
 The library stays generic. Geospatial applications are a separate module and add no
 dependency until one is needed.

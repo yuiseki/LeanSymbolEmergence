@@ -109,4 +109,44 @@ theorem twoCopyGame_gibbsRound_isStationary :
     IsStationary (normalize twoCopyGame.weight) twoCopyGame.gibbsRound :=
   Game.gibbsRound_isStationary twoCopyGame_pos.1 twoCopyGame_pos.2.1 twoCopyGame_pos.2.2
 
+/-! ### Where the two-copy game goes wrong
+
+The steps are examined one at a time on the natural candidate for a two-copy target: the
+law in which the private state `b` has its posterior marginal and, given `b`, the two
+copies of the sign are independent draws from the conditional posterior `p(w | b)`. -/
+
+/-- The unnormalized joint posterior weight of a sign and `B`'s private state. -/
+def twoCopyJoint (w b : Bool) : ℚ := twoCopyGame.prior w * twoCopyGame.fA w () * twoCopyGame.fB w b
+
+/-- The candidate target: `p(b) p(w^A | b) p(w^B | b)`. -/
+def twoCopyProduct : State2 Bool Unit Bool → ℚ :=
+  normalize fun s =>
+    twoCopyJoint s.1 s.2.2.2 * twoCopyJoint s.2.1 s.2.2.2 /
+      (twoCopyJoint false s.2.2.2 + twoCopyJoint true s.2.2.2)
+
+/-- Under the candidate target each copy has the posterior marginal of the sign. -/
+theorem twoCopyProduct_marginals :
+    Game.margSignA twoCopyProduct false = 2 / 3 ∧ Game.margSignB twoCopyProduct false = 2 / 3 := by
+  decide +kernel
+
+/-- **Communication keeps the candidate target.**  Both talking steps leave it
+invariant (an instance of `Game.talkAB2_isStationary_of_factor`). -/
+theorem twoCopyProduct_talk_isStationary :
+    IsStationary twoCopyProduct twoCopyGame.talkAB2 ∧
+      IsStationary twoCopyProduct twoCopyGame.talkBA2 := by
+  unfold IsStationary; decide +kernel
+
+/-- **The learning step destroys it.**  When `B` resamples its private state from its
+own copy of the sign, the new private state is tied to `B`'s copy only, while `A`'s copy
+was fitted to the old private state. -/
+theorem twoCopyProduct_learnB2_not_isStationary :
+    ¬ IsStationary twoCopyProduct twoCopyGame.learnB2 := by
+  unfold IsStationary; decide +kernel
+
+/-- **The copies do not agree.**  Under the unique stationary law of the two-copy round
+the two agents hold different signs with probability `512/1509`. -/
+theorem twoCopyStat_disagree :
+    (∑ s : State2 Bool Unit Bool, if s.1 = s.2.1 then 0 else twoCopyStat s) = 512 / 1509 := by
+  decide +kernel
+
 end SymbolEmergence.Counterexamples

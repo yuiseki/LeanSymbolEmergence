@@ -111,3 +111,51 @@ correspondence with the paper.
   independent uniform dictionary entries explain one perception each. Hence the
   posterior probability of distinguishing is `(1/4)/(1/4 + ε(1-ε)) = 1/(1 + 4ε(1-ε))`
   for one agent and `(1/16)/(1/16 + ε²(1-ε)²) = 1/(1 + (4ε(1-ε))²)` for two.
+
+
+## Propose–accept kernels (`Markov/ProposeAccept.lean`)
+
+`proposeAccept Q a x y = Q x y * a x y`, plus the total rejection probability on the
+diagonal. `mhKernel π Q = proposeAccept Q (mhAccept π Q)` and
+`exchangeKernel s l = proposeAccept (indepKernel s.utter) l.accept`, both by `rfl`.
+
+`factorizedAccept g t x y = ∏ j ∈ t, min 1 (g j y / g j x)`: each judge `j` decides from
+its own weight. With a proposal reversible for `u`, the kernel is reversible for
+`u x * ∏ j ∈ t, g j x` (`factorizedMH_isReversible`). The identity behind it is
+`a * min 1 (b / a) = min a b` for `a, b ≥ 0`, which also holds at `a = 0` with Lean's
+`x / 0 = 0`.
+
+## Factorized spatial models (`Spatial/FactorGraph.lean`, `Spatial/Marginal.lean`)
+
+| Object | Lean | Meaning |
+|---|---|---|
+| world | `Cell → S` | a field over finitely many cells |
+| factor | `Factor K Cell S` | `scope`, `val`, and a proof that `val` reads only `scope` |
+| model | `F : ι → Factor K Cell S` | `weight F w = ∏ i, (F i).val w` |
+| factor graph | `touching F A` | the factors whose scope meets the region `A` |
+| Markov blanket | `markovBlanket F A` | cells outside `A` sharing a factor with `A` |
+| local conditional | `normalize (fiberWeight F A r)` | law of the field on `A` given the rest `r` |
+| local update | `localKernel A P` | `liftFiber (regionSplit A) P` |
+| ownership | `owner : ι → Ag` | which agent holds which factor |
+| an agent's view | `agentWeight F owner A j` | product of `j`'s factors touching `A` |
+| marginal | `marginal A μ` | law of the field on `A` |
+
+A posterior is a model in which some factors are priors or couplings and others are
+likelihoods of observations; an observation with footprint `A` is a factor with scope
+`A`. Three different graphs are involved and are kept apart: the adjacency of cells (not
+a primitive here; it is whatever the coupling factors induce), the factor graph (which
+factor reads which cell), and the communication graph of the agents (not modelled yet).
+
+## Joint learning (`Emergence/JointLearning.lean`)
+
+`dictGame prior oA oB cA cB` is a `Game` whose private states are the dictionaries. For
+fixed dictionaries, `signFactors` writes the weight of a sign system as prior factors
+times one factor of `A` and one of `B` per object; `signSweep` is the decentralized
+proposer update of `Spatial/FactorGraph.lean` with cells = objects, lifted to the state
+with dictionaries.
+
+## Prediction (`Bayesian/Predictive.lean`, `Emergence/Prediction.lean`)
+
+`bayesPredictor p z = normalize (p · z)`; `expectedBrier p q`; `coarsen g p` forgets
+information. `signalJoint` is the joint weight of `A`'s percept and of (`B`'s percept,
+the sign `A` utters).

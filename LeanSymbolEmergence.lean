@@ -7,10 +7,14 @@ import LeanSymbolEmergence.Bayesian.ConditionalIndependence
 import LeanSymbolEmergence.Distributed.TwoAgent
 import LeanSymbolEmergence.NamingGame.MHNG
 import LeanSymbolEmergence.Emergence.Dictionary
+import LeanSymbolEmergence.Emergence.JointLearning
 import LeanSymbolEmergence.Emergence.Minimal
+import LeanSymbolEmergence.Emergence.Prediction
+import LeanSymbolEmergence.Bayesian.Predictive
 import LeanSymbolEmergence.Markov.Aperiodic
 import LeanSymbolEmergence.Counterexamples.Composition
 import LeanSymbolEmergence.Markov.Fiber
+import LeanSymbolEmergence.Markov.ProposeAccept
 import LeanSymbolEmergence.NamingGame.FullGame
 import LeanSymbolEmergence.NamingGame.TwoCopy
 import LeanSymbolEmergence.Counterexamples.TwoCopy
@@ -19,5 +23,7 @@ import LeanSymbolEmergence.Counterexamples.Pairwise
 import LeanSymbolEmergence.Bayesian.Provenance
 import LeanSymbolEmergence.Counterexamples.DoubleCounting
 import LeanSymbolEmergence.Temporal.Filter
+import LeanSymbolEmergence.Spatial.FactorGraph
 import LeanSymbolEmergence.Spatial.Field
+import LeanSymbolEmergence.Spatial.Marginal
 import LeanSymbolEmergence.Counterexamples.Limits

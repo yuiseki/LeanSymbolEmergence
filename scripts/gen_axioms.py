@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "docs" / "theorem-coverage.md"
 OUT = ROOT / "LeanSymbolEmergence" / "Axioms.lean"
 
-HEADER = '''import LeanSymbolEmergence
-import LeanSymbolEmergence.Examples.Chain
-import LeanSymbolEmergence.Examples.Grid
-import LeanSymbolEmergence.Examples.Rational
+EXAMPLES = sorted(p.stem for p in (ROOT / "LeanSymbolEmergence" / "Examples").glob("*.lean"))
+IMPORTS = "import LeanSymbolEmergence\n" + "".join(
+    f"import LeanSymbolEmergence.Examples.{m}\n" for m in EXAMPLES)
 
+HEADER = IMPORTS + '''
 /-!
 # Axiom audit
 
@@ -48,9 +48,7 @@ def ledger_names():
 
 def main():
     names = ledger_names()
-    probe = "import LeanSymbolEmergence\nimport LeanSymbolEmergence.Examples.Chain\n"
-    probe += "import LeanSymbolEmergence.Examples.Grid\n"
-    probe += "import LeanSymbolEmergence.Examples.Rational\n"
+    probe = IMPORTS
     probe += "".join(f"#print axioms {n}\n" for n in names)
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=ROOT, delete=False) as f:
         f.write(probe)

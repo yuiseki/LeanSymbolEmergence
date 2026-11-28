@@ -80,6 +80,33 @@ def learnA2 : Matrix (State2 W LA LB) (State2 W LA LB) K :=
 def round2 : Matrix (State2 W LA LB) (State2 W LA LB) K :=
   G.talkAB2 * G.learnB2 * G.talkBA2 * G.learnA2
 
+/-- **Communication alone is harmless in the two-copy game.**  Any weight of the form
+`h (w^A, a, b) * prior w^B * fA w^B a * fB w^B b`, in which `B`'s copy has its
+conditional posterior law given the private states and is otherwise unrelated to `A`'s
+copy, is invariant when `A` talks to `B`. -/
+theorem talkAB2_isStationary_of_factor [Nonempty W] (hp : ∀ w, 0 < G.prior w)
+    (hA : ∀ w a, 0 < G.fA w a) (hB : ∀ w b, 0 < G.fB w b) (h : W × LA × LB → K) :
+    IsStationary (fun s : State2 W LA LB =>
+      jointWeight G.prior (fun w => G.fA w s.2.2.1) (fun w => G.fB w s.2.2.2) s.2.1 *
+        h (s.1, s.2.2.1, s.2.2.2)) G.talkAB2 :=
+  liftFiber_isStationary_of_factor (e := split2B)
+    (L := fun s => jointWeight G.prior (fun w => G.fA w s.2.2.1) (fun w => G.fB w s.2.2.2) s.2.1)
+    (R := fun s => h (s.1, s.2.2.1, s.2.2.2)) (fun _ => rfl) (fun _ _ _ => rfl) fun c =>
+    (exchangeKernel_isReversible hp (fun w => hA w c.2.1) (fun w => hB w c.2.2)).isStationary
+      (exchangeKernel_mem_rowStochastic hp (fun w => hA w c.2.1) (fun w => hB w c.2.2))
+
+/-- The same for `B` talking to `A`. -/
+theorem talkBA2_isStationary_of_factor [Nonempty W] (hp : ∀ w, 0 < G.prior w)
+    (hA : ∀ w a, 0 < G.fA w a) (hB : ∀ w b, 0 < G.fB w b) (h : W × LA × LB → K) :
+    IsStationary (fun s : State2 W LA LB =>
+      jointWeight G.prior (fun w => G.fB w s.2.2.2) (fun w => G.fA w s.2.2.1) s.1 *
+        h (s.2.1, s.2.2.1, s.2.2.2)) G.talkBA2 :=
+  liftFiber_isStationary_of_factor (e := split2A)
+    (L := fun s => jointWeight G.prior (fun w => G.fB w s.2.2.2) (fun w => G.fA w s.2.2.1) s.1)
+    (R := fun s => h (s.2.1, s.2.2.1, s.2.2.2)) (fun _ => rfl) (fun _ _ _ => rfl) fun c =>
+    (exchangeKernel_isReversible hp (fun w => hB w c.2.2) (fun w => hA w c.2.1)).isStationary
+      (exchangeKernel_mem_rowStochastic hp (fun w => hB w c.2.2) (fun w => hA w c.2.1))
+
 /-- The marginal law of `A`'s copy of the sign. -/
 def margSignA (ν : State2 W LA LB → K) (w : W) : K := ∑ wB, ∑ a, ∑ b, ν (w, wB, a, b)
 

@@ -26,6 +26,10 @@ update of `F` is a kernel `P c` on `F` that may depend on the kept part `c`.
   This is the principle that makes Gibbs sampling and Metropolis-within-Gibbs correct:
   a step that is correct for each conditional distribution is correct for the joint.
 * `liftFiber_mem_rowStochastic`.
+* `liftFiber_isReversible_of_factor`, `liftFiber_isStationary_of_factor`: if on every
+  fiber the weight is a "local" weight times a factor that is constant on the fiber,
+  it is enough that the fiber kernel is correct for the local weight.  The factors that
+  the update cannot change cancel.
 * `gibbsKernel_isReversible`, `gibbsKernel_isStationary`: exact resampling from a
   conditional distribution leaves it invariant.
 -/
@@ -79,6 +83,57 @@ theorem liftFiber_isStationary
         sum_congr rfl fun f _ => by rw [sum_ite_eq']; simp
     _ = J (e.symm ((e y).1, (e y).2)) := congrFun (h (e y).2) (e y).1
     _ = J y := by simp
+
+omit [DecidableEq F] in
+/-- Detailed balance does not see a factor that is constant on the state space. -/
+theorem IsReversible.mul_of_const {L R : F → K} {P : Matrix F F K} (h : IsReversible L P)
+    (hR : ∀ f f', R f = R f') : IsReversible (fun f => L f * R f) P := by
+  intro x y
+  calc L x * R x * P x y = R x * (L x * P x y) := by ring
+    _ = R y * (L y * P y x) := by rw [h x y, hR x y]
+    _ = L y * R y * P y x := by ring
+
+/-- Stationarity does not see a factor that is constant on the state space. -/
+theorem IsStationary.mul_of_const {L R : F → K} {P : Matrix F F K} (h : IsStationary L P)
+    (hR : ∀ f f', R f = R f') : IsStationary (fun f => L f * R f) P := by
+  funext y
+  have := congrFun h y
+  simp only [vecMul_apply'] at this ⊢
+  rw [← this, sum_mul]
+  exact sum_congr rfl fun x _ => by rw [hR x y]; ring
+
+/-- **Factors that the update cannot change cancel (detailed balance).**  Suppose that
+on the fiber over every frozen value `c` the weight is `L · * R ·` with `R` constant on
+the fiber.  Then a fiber kernel that is reversible for the local weight `L` alone lifts
+to a kernel that is reversible for the whole weight. -/
+theorem liftFiber_isReversible_of_factor {L R : S → K} (hJ : ∀ x, J x = L x * R x)
+    (hR : ∀ c f f', R (e.symm (f, c)) = R (e.symm (f', c)))
+    (h : ∀ c, IsReversible (fun f => L (e.symm (f, c))) (P c)) :
+    IsReversible J (liftFiber e P) :=
+  liftFiber_isReversible fun c => by
+    simp only [hJ]
+    exact (h c).mul_of_const (hR c)
+
+/-- **Factors that the update cannot change cancel (stationarity).** -/
+theorem liftFiber_isStationary_of_factor {L R : S → K} (hJ : ∀ x, J x = L x * R x)
+    (hR : ∀ c f f', R (e.symm (f, c)) = R (e.symm (f', c)))
+    (h : ∀ c, IsStationary (fun f => L (e.symm (f, c))) (P c)) :
+    IsStationary J (liftFiber e P) :=
+  liftFiber_isStationary fun c => by
+    simp only [hJ]
+    exact (h c).mul_of_const (hR c)
+
+/-- A move inside a fiber has the probability the fiber kernel gives it. -/
+lemma liftFiber_apply_of_eq {x y : S} (h : (e x).2 = (e y).2) :
+    liftFiber e P x y = P (e x).2 (e x).1 (e y).1 := by
+  simp only [liftFiber_apply, h, ↓reduceIte]
+
+/-- The lifted kernel has non-negative entries when every fiber kernel has. -/
+lemma liftFiber_nonneg (h : ∀ c f f', 0 ≤ P c f f') (x y : S) : 0 ≤ liftFiber e P x y := by
+  rw [liftFiber_apply]
+  split_ifs
+  · exact h _ _ _
+  · exact le_rfl
 
 /-- The lifted kernel is stochastic when every fiber kernel is. -/
 theorem liftFiber_mem_rowStochastic (h : ∀ c, P c ∈ rowStochastic K F) :

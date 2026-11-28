@@ -2,7 +2,7 @@
 Copyright (c) 2026 yuiseki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import LeanSymbolEmergence.Distributed.TwoAgent
+import LeanSymbolEmergence.Markov.ProposeAccept
 
 /-!
 # Decentralized Bayesian inference among `N` agents
@@ -60,12 +60,6 @@ open Finset Matrix Filter Topology
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {W : Type*} [Fintype W] [DecidableEq W]
 variable {ι : Type*}
-
-/-- `a * min 1 (b / a) = min a b` for non-negative `a`, `b`, including `a = 0`. -/
-lemma mul_min_one_div {a b : K} (ha : 0 ≤ a) (hb : 0 ≤ b) : a * min 1 (b / a) = min a b := by
-  rcases ha.eq_or_lt with h | h
-  · rw [← h, zero_mul, min_eq_left hb]
-  · rw [mul_min_of_nonneg _ _ ha, mul_one, mul_div_cancel₀ _ h.ne']
 
 /-- A sufficient condition for detailed balance of an exchange kernel: the accepted
 flows are symmetric. -/

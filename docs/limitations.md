@@ -55,12 +55,17 @@ What the formalization does not cover, and what should not be read into it.
 - The example assumes that each agent perceived the two objects in different categories.
   It is one data set, not an average over data. For other data (an agent perceiving both
   objects in the same category) the posterior moves the other way.
-- In the naming game for this model the utterance is a whole sign system (an assignment
-  of signs to both objects), because after the local dictionary is marginalized out the
-  likelihood does not factor over objects. This differs from the per-object utterances
-  of the paper's Algorithm 2.
-- The local dictionaries are marginalized exactly. An agent that instead samples or
-  learns its dictionary (representation learning proper) is Priority 5.
+- With the dictionaries marginalized out, the utterance has to be a whole sign system,
+  because the marginal likelihood does not factor over objects. With the dictionaries
+  kept in the state (`Emergence/JointLearning.lean`) it does factor, and signs are
+  uttered one object or one region at a time; both chains have the same sign marginal in
+  the limit.
+- In the joint chain each agent resamples its whole dictionary exactly from its
+  conditional, which is a sum over all dictionaries of that agent. This is exact
+  inference by sampling, not learning by approximation. The symmetry under renaming of
+  signs remains: a meaning is learned only up to that symmetry.
+- The prior on sign systems must be given as factors held by whoever speaks. A prior
+  that couples objects is allowed in that form.
 - At `ε = 1/2` nothing is learned (`no_gain_at_half`). At `ε = 0` the structure is
   learned with certainty and the names remain undetermined
   (`structure_certain_names_undetermined`), but the convergence theorem does not apply
@@ -80,9 +85,24 @@ pool their data, and their naming game converges to that posterior.
   proved equal to the normalized forward recursion; the identification of the forward
   recursion with a sum over whole trajectories is proved for one step only. Smoothing
   and prediction of future observations are not formalized.
-- The spatial module is a finite set of cells without metric structure. The unit of
-  communication between agents is a whole field, which is exponential in the number of
-  cells; this shows what the exact answer is, not how to compute it at scale.
+- The spatial module is a finite set of cells without metric structure. In
+  `Spatial/Field.lean` the unit of communication is a whole field. In
+  `Spatial/FactorGraph.lean` it is the state of one region: a local update reads the
+  factors that touch the region and the cells in their scopes, nothing else. The cost of
+  one update is the number of configurations of the region times the number of touching
+  factors, not the number of fields.
+- All cells have the same finite state type.
+- Convergence of local updates is proved for positive factors. A hard constraint (a
+  factor that is zero somewhere) can disconnect the state space for single-cell updates;
+  that case is not covered yet.
+- The convergence statements give no useful rate. The bound behind them is the Doeblin
+  bound of a whole sweep, which is exponentially small in the number of cells.
+- A decentralized update is specified as a kernel: who proposes, who judges, with which
+  factors. The message exchange that collects the judgments, and what happens when
+  agents act at the same time or messages are lost, is not modelled.
+- The decentralized kernel has the centralized posterior as stationary law but is not
+  the centralized Metropolis–Hastings kernel; it accepts less often, and by a standard
+  argument (Peskun ordering, not formalized here) it cannot mix faster.
 - Invariance is proved for bijective relabellings of cells. Reprojection or resampling
   between grids of different resolution is not a bijection of cells; it is a change of
   the observation model, and nothing here says it preserves the inference.

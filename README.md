@@ -68,6 +68,31 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   with footprints, non-identifiability of unobserved cells, invariance of the inference
   under relabelling of the cells, and a `2 × 2` grid observed by two agents with exact
   posterior values.
+- Signs and meanings together. The chain on (sign system, `A`'s dictionary, `B`'s
+  dictionary) has the joint posterior as its limit; its sign marginal is the posterior
+  of the model with the dictionaries summed out, so the `16/25` below is reproduced
+  without marginalizing by hand. Signs can be uttered one object at a time: for fixed
+  dictionaries the weight of a sign system is a product of factors on single objects
+  (`Emergence/JointLearning.lean`).
+- Prediction. The posterior predictive distribution minimizes the expected Brier score,
+  and more information never hurts in expectation. In the minimal model, hearing the
+  other agent's sign strictly improves the expected prediction of that agent's private
+  categorization (`Emergence/Prediction.lean`).
+- Factorized spatial models. The weight of a field is a product of local factors, each
+  with a scope (`Spatial/FactorGraph.lean`). Factors that do not touch a region cancel
+  from every posterior ratio inside it; the local conditional depends on the rest only
+  through the Markov blanket; local Gibbs and local Metropolis–Hastings updates keep
+  the global posterior; sweeps over regions that cover the cells converge to it.
+- Decentralized local updates. When the factors are held by different agents, a proposed
+  change of a region is judged by each agent from its own factors that touch the region,
+  and applied if all accept. Agents with no such factor need not be asked, every factor
+  is evaluated exactly once, the centralized posterior is reversible, and covering
+  sweeps converge to it. This kernel is not the centralized Metropolis–Hastings kernel:
+  it has the same stationary law and accepts less often (`factorizedAccept_le`).
+- Spatial dependence and information. If no factor links a region to the rest, nothing
+  observed elsewhere changes its marginal. On a coupled `2 × 2` grid with three agents,
+  the cell nobody observes moves from `1/2` to `937/1586`
+  (`Examples/CoupledGrid.lean`).
 - Limits. Detailed balance without convergence; agents that agree, converge, and are
   wrong because they share a wrong model.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
@@ -94,6 +119,10 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 - Anything about continuous representations, neural networks, or approximate inference.
 - The recursive naming game with finitely many inner iterations, which is an
   approximation; only its idealized exact step is proved.
+- How the agents of a decentralized update reach each other: communication graphs,
+  asynchrony and failures are not modelled yet.
+- Hard constraints (zero likelihoods), smoothing, and error bounds for approximate
+  kernels.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
 - That agreement between agents implies correctness about the world.
 
@@ -114,14 +143,20 @@ LeanSymbolEmergence/
   Markov/MetropolisHastings.lean        mhAccept, mhKernel
   Distributed/TwoAgent.lean             Speaker, Listener, exchangeKernel
   Markov/Fiber.lean                     block updates: Gibbs, Metropolis-within-Gibbs
+  Markov/ProposeAccept.lean             propose-accept kernels, factorized acceptance
+  Bayesian/Predictive.lean              posterior predictive, Brier score
   Distributed/MultiAgent.lean           N agents: group speakers, unanimous listeners
   Temporal/Filter.lean                  hidden Markov models: prediction, filtering, fusion
   Spatial/Field.lean                    fields, sensors, footprints, relabelling
+  Spatial/FactorGraph.lean              local factors, local and decentralized updates
+  Spatial/Marginal.lean                 marginals of a region; no coupling, no information
   NamingGame/MHNG.lean                  the MHNG communication step
   NamingGame/FullGame.lean              the game with private states and learning
   NamingGame/TwoCopy.lean               the literal two-copy algorithm
   Emergence/Dictionary.lean             sign systems with unknown local dictionaries
   Emergence/Minimal.lean                the 2 x 2 x 2 example
+  Emergence/JointLearning.lean          sampling the dictionaries; object-wise utterances
+  Emergence/Prediction.lean             predicting the other agent's percept
   Counterexamples/                      claims that fail
   Examples/                             non-vacuity and exact rational computation
   Axioms.lean                           axiom audit (generated)
@@ -131,6 +166,8 @@ docs/
   theorem-coverage.md                   ledger of claims and their status
   axiom-audit.md                        audit policy and result
   limitations.md                        what is not covered
+  related-mathematics.md                the standard results the newer modules rest on
+  consolidation.md                      what is reused; the two-copy failure, step by step
 ```
 
 ## Build and verify
