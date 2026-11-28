@@ -122,6 +122,12 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   recursive naming game whose inner chains are restarted and run for `T` steps: the
   error at depth `d` is at most `(1 - δ)^T Σ_{j<d} (1/δ)^j`, at a cost of
   `T + … + T^d` judgments per sample (`Distributed/Recursive.lean`).
+- An integrated model (`Examples/WorldModel.lean`). The coupled grid at two times, three
+  agents on a triangle, five readings and a relayed copy: the centralized posterior, its
+  agreement with provenance-aware fusion and with the sequential filter, invariance and
+  convergence of decentralized updates collected over a spanning tree, the effect of a
+  new reading, a prediction for the next time, the uncertainty of a never-observed
+  cell, and the wrong posterior obtained by counting the relayed copy twice.
 - Limits. Detailed balance without convergence; agents that agree, converge, and are
   wrong because they share a wrong model.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with

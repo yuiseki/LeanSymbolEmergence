@@ -41,6 +41,15 @@ def IsProductField (μ : (Cell → S) → K) : Prop :=
 def siteKernel (t : Cell → Matrix S S K) : Matrix (Cell → S) (Cell → S) K :=
   Matrix.of fun w w' => ∏ x, t x (w x) (w' x)
 
+/-- A kernel that moves every cell by a stochastic kernel is stochastic. -/
+theorem siteKernel_mem_rowStochastic [DecidableEq S] {t : Cell → Matrix S S K}
+    (ht : ∀ x, t x ∈ rowStochastic K S) : siteKernel t ∈ rowStochastic K (Cell → S) := by
+  rw [mem_rowStochastic_iff_sum]
+  refine ⟨fun w w' => prod_nonneg fun x _ => nonneg_of_mem_rowStochastic (ht x), fun w => ?_⟩
+  simp only [siteKernel, Matrix.of_apply]
+  rw [← Fintype.piFinset_univ, ← prod_univ_sum]
+  exact prod_eq_one fun x _ => sum_row_of_mem_rowStochastic (ht x) (w x)
+
 /-- **Independent dynamics keep a factorized law factorized.** -/
 theorem isProductField_predict {μ : (Cell → S) → K} (hμ : IsProductField μ)
     (t : Cell → Matrix S S K) : IsProductField (predict (siteKernel t) μ) := by

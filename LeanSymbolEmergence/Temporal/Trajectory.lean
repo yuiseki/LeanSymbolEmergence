@@ -366,6 +366,22 @@ theorem isPMF_predictObs {O : Type*} [Fintype O] {obs : α → O → K} {ν : α
   rw [sum_comm]
   simp only [← mul_sum, (hobs _).2, mul_one, hν.2]
 
+/-- **Prediction is a step without observation.**  Appending a step with likelihood `1`
+to the history and normalizing gives the one-step prediction from the filtering
+distribution. -/
+theorem normalize_fwd_predict [DecidableEq α] {T : Matrix α α K} (hT : T ∈ rowStochastic K α)
+    (μ : α → K) (ss : List (Step K α)) :
+    normalize (fwd μ (ss ++ [⟨T, fun _ => 1⟩])) = predict T (normalize (fwd μ ss)) := by
+  have hmass : mass (fwd μ (ss ++ [⟨T, fun _ => 1⟩])) = mass (fwd μ ss) := by
+    rw [fwd_append]
+    simp only [mass, fwd, mul_one]
+    rw [sum_comm]
+    simp only [← mul_sum, sum_row_of_mem_rowStochastic hT, mul_one]
+  funext y
+  rw [normalize_apply, hmass, fwd_append]
+  simp only [fwd, mul_one, predict, vecMul_apply', normalize_apply, sum_div]
+  exact sum_congr rfl fun x _ => by ring
+
 /-- **The posterior predictive distribution of the state `k` steps ahead is a
 probability distribution.** -/
 theorem isPMF_predict_pow [DecidableEq α] {T : Matrix α α K} (hT : T ∈ rowStochastic K α)

@@ -195,6 +195,24 @@ Counterexamples proved under other priorities: M8 (composition and reversibility
 | E9 | Joint posterior of signs and meanings; posterior predictive distribution of the other agent's perception before and after receiving the shared sign; listening does not hurt the expected Brier score, and strictly helps in the minimal model (`47/63 → 74240032749/100036777984` at noise `1/4`) | this project; E10 | prior, likelihoods ≥ 0, speaker's evidence ≠ 0; the model is correctly specified | `SymbolEmergence.coarsen_signalJoint`, `SymbolEmergence.sign_does_not_hurt`, `SymbolEmergence.Minimal.expectedBrier_before`, `SymbolEmergence.Minimal.expectedBrier_after`, `SymbolEmergence.Minimal.sign_strictly_helps` | E1, E10, G3 | std | expectation only: for an individual percept the prediction can get worse. The gain is small because the sign reveals the other agent's partition, not its labels | Complete |
 | E10 | The posterior predictive distribution is a probability distribution and minimizes the expected Brier score among predictors using the same information; a Bayes predictor with finer information is at least as good in expectation | standard (the Brier score is a proper scoring rule) | joint weight ≥ 0 | `SymbolEmergence.isPMF_bayesPredictor`, `SymbolEmergence.expectedBrier_eq_bayes_add`, `SymbolEmergence.bayesPredictor_optimal`, `SymbolEmergence.expectedBrier_bayes_le_coarsen` | F1 | std | any finite target and information; one scoring rule (Brier) | Complete |
 
+## Integrated demonstrator
+
+One model (`Examples/WorldModel.lean`): the coupled `2 × 2` grid at two times, persistence
+dynamics, three agents on a triangle, five primitive readings and one relayed copy. The
+reference is the centralized exact posterior of the space–time field.
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| W1 | The centralized posterior is a probability distribution | this project | none (a concrete model with positive factors) | `SymbolEmergence.Examples.WorldModel.isPMF_posterior` | F1 | std | | Complete |
+| W2 | Fusion of the agents' provenance sets, including the provenance of the relayed copy, gives the centralized posterior | S7, S8 | none | `SymbolEmergence.Examples.WorldModel.weight_model_eq`, `SymbolEmergence.Examples.WorldModel.provenance_fusion_centralized` | S7–S9 | std | | Complete |
+| W3 | Each decentralized update of a region of space–time, collected over a spanning tree of the cyclic communication graph, is the abstract decentralized update and keeps the posterior invariant; flooding on that graph returns a proposal to its sender | U11, H6, H8 | none | `SymbolEmergence.Examples.WorldModel.star_respects`, `SymbolEmergence.Examples.WorldModel.triangle_flood_returns`, `SymbolEmergence.Examples.WorldModel.round_eq`, `SymbolEmergence.Examples.WorldModel.round_isStationary` | U11, H5–H8 | std | | Complete |
+| W4 | The sweep of those updates over the eight space–time cells converges to the centralized posterior | U10, U11 | none | `SymbolEmergence.Examples.WorldModel.sweep_tendsto` | U10 | std | over `ℝ`; no rate | Complete |
+| W5 | A new reading updates the state: the posterior probability of cell `(0,0)` at time 1 goes from `1025/1586` to `1025/2708` | this project | none | `SymbolEmergence.Examples.WorldModel.probTrue_eq`, `SymbolEmergence.Examples.WorldModel.time1_without_reading`, `SymbolEmergence.Examples.WorldModel.time1_with_reading` | | std | exact over `ℚ` | Complete |
+| W6 | The time-1 marginal of the space–time posterior is the sequential Bayes filter started from the time-0 posterior; the prediction for time 2 is a probability distribution, and gives `2379/5416` for cell `(0,0)` | T2, T5 | none | `SymbolEmergence.Examples.WorldModel.weight_joint`, `SymbolEmergence.Examples.WorldModel.post1_eq_normalize_fwd`, `SymbolEmergence.Examples.WorldModel.post1_eq_filter`, `SymbolEmergence.Examples.WorldModel.isPMF_predicted`, `SymbolEmergence.Examples.WorldModel.predicted_eq`, `SymbolEmergence.Examples.WorldModel.predicted_time2` | T2, T5, T8 | std | decentralized inference over space–time and the centralized filter agree here because both are exact | Complete |
+| W7 | The never-observed cell has posterior probability `5839/10832` at time 1: informed, and uncertain | this project | none | `SymbolEmergence.Examples.WorldModel.unobserved_time1` | U12 | std | | Complete |
+| W8 | Using the relayed copy as an independent reading changes the posterior of cell `(0,1)` at time 1 from `7577/10832` to `5546/7577` | S9 | none | `SymbolEmergence.Examples.WorldModel.time1_cell01`, `SymbolEmergence.Examples.WorldModel.time1_cell01_naive`, `SymbolEmergence.Examples.WorldModel.double_counting_wrong` | S9 | std | | Complete |
+| W9 | Learning of signs and meanings inside the same model; hard constraints; approximate updates with a certified error in the same model | | | | G3, V3, V4 | | not integrated: these are proved on their own models | Not Started |
+
 ## Non-vacuity
 
 | ID | Claim | Lean theorem | Status |
@@ -264,3 +282,5 @@ Phase 2 rows will be split into individual claims when work on them starts.
   R4 and R5 changed from Not Started to Partial: both are proved for a simplified
   recursive game with restarted inner chains; the reason they are not Complete is that
   the published algorithm keeps the inner state.
+- 2026-11-29: added the integrated demonstrator (W1–W9). W9 records what the
+  demonstrator does not combine.

@@ -72,7 +72,8 @@ under which this fails.
 - Approximate kernels (done): perturbation bounds; a recursive naming game with
   restarted inner chains. Open: inner chains that keep their state (extended state
   space); computable contraction constants.
-- An integrated demonstrator combining the above on one model.
+- An integrated demonstrator (done): `Examples/WorldModel.lean`. Not yet combined in
+  one model: learning the meaning of signs, hard constraints, approximate updates.
 
 The library stays generic. Geospatial applications are a separate module and add no
 dependency until one is needed.
