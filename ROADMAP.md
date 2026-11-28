@@ -59,8 +59,9 @@ under which this fails.
 - Communication graphs (done for static graphs and serialized rounds): flooding and
   double counting, exact rounds by deduplication or by a spanning tree, impossibility on
   disconnected graphs. Open: asynchrony, concurrent proposals, failures.
-- Provenance (next): evidence identifiers, deduplicated fusion, derived and synthetic
-  observations.
+- Provenance (done for conditionally independent primitive observations): evidence
+  identifiers, fusion by union, derived and synthetic data. Open: dependent
+  observations, lossy summaries.
 - Time (next): trajectories, forward–backward smoothing, prediction, loss of spatial
   factorization under dynamics.
 - Hard constraints (next): supports, restricted chains, disconnection under local

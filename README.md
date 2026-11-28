@@ -60,6 +60,11 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   overconfident; the product of local posteriors that share evidence counts the shared
   part twice, and dividing by the posterior given the shared part repairs it exactly;
   data derived from an observation is no new evidence about the world.
+- Provenance. Observations carry identifiers; an agent's knowledge is a set of them.
+  Under conditional independence, fusing by union is centralized Bayesian updating,
+  idempotent and independent of the order and path of the messages, for any overlap;
+  derived and synthetic data add nothing to their known sources, and products with
+  different names but a common source are not independent (`Bayesian/Evidence.lean`).
 - Time. For a finite hidden Markov model: Chapman–Kolmogorov, the Bayes filter, its
   agreement with the normalized forward recursion over the whole history, fusion of
   simultaneous observations by two agents, and the exchange protocol as an observation
@@ -142,6 +147,7 @@ LeanSymbolEmergence/
   Bayesian/Posterior.lean               evidence, posterior, sequential = batch
   Bayesian/ConditionalIndependence.lean CondIndep, factorization of the posterior
   Bayesian/Provenance.lean              duplicates, shared evidence, derived data
+  Bayesian/Evidence.lean                evidence identifiers, provenance sets, derivations
   Markov/Basic.lean                     IsStationary, IsReversible
   Markov/Convergence.lean               tvDist, Doeblin contraction, convergence
   Markov/Aperiodic.lean                 irreducible + aperiodic implies primitive

@@ -71,6 +71,17 @@ What the formalization does not cover, and what should not be read into it.
   (`structure_certain_names_undetermined`), but the convergence theorem does not apply
   there, because some likelihoods vanish.
 
+## Provenance
+
+- `Bayesian/Evidence.lean` assumes that the primitive observations are conditionally
+  independent given the latent variable. Under that assumption a set of identifiers
+  describes what an agent knows. An identifier does not make an observation
+  independent; for dependent observations the joint model is needed.
+- A derived datum is treated as carrying at most the information of its sources. This
+  is exact when the derivation is lossless or the sources are known as well. For a lossy
+  summary whose sources are unknown, the true likelihood is a sum over the possible
+  sources and is not produced by any operation on identifier sets.
+
 ## Agreement is not truth
 
 Convergence of the naming game means that the agents' shared sign follows the posterior

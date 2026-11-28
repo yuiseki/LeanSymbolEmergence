@@ -23,6 +23,8 @@ import LeanSymbolEmergence.Distributed.CommGraph
 import LeanSymbolEmergence.Spatial.Network
 import LeanSymbolEmergence.Counterexamples.Pairwise
 import LeanSymbolEmergence.Bayesian.Provenance
+import LeanSymbolEmergence.Bayesian.Evidence
+import LeanSymbolEmergence.Counterexamples.Provenance
 import LeanSymbolEmergence.Counterexamples.DoubleCounting
 import LeanSymbolEmergence.Temporal.Filter
 import LeanSymbolEmergence.Spatial.FactorGraph
