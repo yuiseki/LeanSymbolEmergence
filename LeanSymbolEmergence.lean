@@ -14,3 +14,5 @@ import LeanSymbolEmergence.Markov.Fiber
 import LeanSymbolEmergence.NamingGame.FullGame
 import LeanSymbolEmergence.NamingGame.TwoCopy
 import LeanSymbolEmergence.Counterexamples.TwoCopy
+import LeanSymbolEmergence.Distributed.MultiAgent
+import LeanSymbolEmergence.Counterexamples.Pairwise

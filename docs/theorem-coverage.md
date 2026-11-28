@@ -84,6 +84,16 @@ Conventions used in the table:
 | G2 | Exact resampling from a conditional leaves it invariant | standard | weights ≥ 0 with positive mass (for stochasticity) | `SymbolEmergence.gibbsKernel_isReversible`, `SymbolEmergence.gibbsKernel_isStationary` | | std | | Complete |
 | G3 | The minimal emergence model with the local dictionaries sampled by the agents (representation learning), as an instance of the game with private states | this project | | | N8 | | planned next | Not Started |
 
+## Priority 6: more than two agents
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| R1 | If a group `s` utters an exact sample of its own group posterior and a disjoint agent (or group `t`, unanimously) accepts with local likelihood ratios, the posterior of `s ∪ t` is reversible, stationary, and the limit of the chain | [RMHNG] Theorem 1, inductive step, under the assumption that the inner game is an exact state-independent sampler | detailed balance: likelihoods ≥ 0, `s`, `t` disjoint. Stationarity and convergence: prior, likelihoods > 0 | `SymbolEmergence.groupExchange_isReversible`, `SymbolEmergence.groupExchange_isStationary`, `SymbolEmergence.tendsto_tvDist_groupExchange` | M4, M5 | std | idealized: exact sampling by the speaking group; a single sign shared by all; no learning | Complete |
+| R2 | One speaker and unanimously accepting listeners sample exactly from the `N`-agent posterior, without recursion | factorized (delayed-acceptance) Metropolis–Hastings is standard; as a naming game: this project, literature not searched exhaustively | as R1 with `s = {i}` | `SymbolEmergence.groupExchange_singleton`, `SymbolEmergence.Counterexamples.unanimous_isStationary_threeAgent` | R1 | std | the group must know whether all accepted; acceptance is less frequent than with the centralized rule | Complete |
+| R3 | Repeating two-agent exchanges among `N` agents converges to the posterior of all `N` | (false) | | `SymbolEmergence.Counterexamples.pairwise_ne_threeAgent_posterior` | M6 | std | three identical agents over `ℚ`: the listener's sign has unique stationary law `(4/5, 1/5)`, the two-agent posterior, against `(8/9, 1/9)` | Counterexample |
+| R4 | The recursive naming game with finitely many inner iterations `T`: its kernel, and a bound on the distance of its stationary law from the `N`-agent posterior | [RMHNG] calls it an approximation; no bound is given | | | R1 | | | Not Started |
+| R5 | [RMHNG] Theorems 1 and 2 as stated: convergence "to a MCMC sampler" as `T → ∞` | [RMHNG] | | | R4 | | needs a precise statement first; the paper's notion is informal | Not Started |
+
 ## Priority 4: minimal symbol emergence
 
 | ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
@@ -111,7 +121,7 @@ Conventions used in the table:
 | ID | Topic | Status |
 |---|---|---|
 | P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (see G1–G3, N8, N9) | Partial |
-| P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples | Not Started |
+| P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples (see R1–R5) | Partial |
 | P7 | Communication graphs | Not Started |
 | P8 | Shared information and data provenance (double counting, synthetic data) | Not Started |
 | P9 | Temporal Bayesian world models (filtering, fusion) | Not Started |
@@ -131,3 +141,4 @@ Phase 2 rows will be split into individual claims when work on them starts.
   Not Started to Counterexample: an exact computation showed that the two-copy
   algorithm with learning steps does not keep the posterior, and the counterexample is
   now proved.
+- 2026-11-28: added the Priority 6 table (R1–R5). R1–R3 proved; R4, R5 open.

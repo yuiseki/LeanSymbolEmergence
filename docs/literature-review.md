@@ -99,10 +99,19 @@ sample from the `n`-agent conditional. At finite `T` it is neither. The intercha
 limits across levels, the random choice of the returned copy, and the per-agent copies
 of the signs are not addressed by the proofs.
 
-Lean correspondence: none yet (Priority 6). The plan is to prove the idealized inductive
-step exactly (if the inner proposal is the exact `n`-agent conditional and independent
-of the listener's state, the outer step is MH for the `(n+1)`-agent conditional), and to
-treat finite `T` separately, with counterexamples where the informal claim fails.
+Lean correspondence: `LeanSymbolEmergence/Distributed/MultiAgent.lean`.
+
+| Paper | Lean | Relation |
+|---|---|---|
+| Corollary 3.1 | `mhAccept_eq_listenerOf`, `exchangeKernel_eq_mhKernel` | the two-agent statement, proved |
+| Theorem 1, inductive step | `groupExchange_isReversible`, `groupExchange_isStationary`, `tendsto_tvDist_groupExchange` with `t = {j}` | proved under the assumption that the speaking group returns an exact sample of its group posterior, independent of the listener's sign. This is the idealization the paper's induction uses; it does not hold at finite `T` |
+| Theorems 1 and 2 as stated (`T → ∞`) | none | not formalized (ledger R4, R5) |
+| limited-length approximation with `M = 2` (random pairs) | `Counterexamples.pairwise_ne_threeAgent_posterior` | for a single listener hearing random single speakers, the stationary law is a two-agent posterior, not the `N`-agent one. The paper's variant also has per-agent copies and learning; the counterexample isolates the pairwise part |
+
+The same file proves that one speaker with unanimously accepting listeners samples
+exactly from the `N`-agent posterior (the product form of the acceptance probability is
+the factorized Metropolis–Hastings rule of delayed-acceptance MCMC). This protocol is
+not in [RMHNG].
 
 ## [CPC] Collective predictive coding hypothesis
 

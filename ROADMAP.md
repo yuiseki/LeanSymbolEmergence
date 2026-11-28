@@ -20,9 +20,10 @@ of work and the intent.
   private states and exact local updates (Theorem 1 of the MHNG paper in single-sign
   form, with convergence), and a counterexample for the literal two-copy Algorithm 2.
   Next: the minimal emergence model with sampled dictionaries as an instance.
-- Priority 6: the recursive naming game for `N` agents. First the idealized version with
-  exact sampling from partial posteriors, then finite inner iterations as an
-  approximation, with counterexamples.
+- Priority 6: the recursive naming game for `N` agents. Done so far: the idealized step
+  with exact sampling from partial posteriors, an exact protocol with unanimous
+  listeners, and a counterexample for repeated pairwise exchanges. Next: finite inner
+  iterations as an approximation, with an error bound or a counterexample.
 - Priority 7: communication graphs (complete, chain, tree, ring, star, disconnected,
   dynamic): which structures recover the collective posterior, and double counting on
   cycles.

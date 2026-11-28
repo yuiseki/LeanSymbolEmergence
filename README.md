@@ -47,6 +47,13 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   Algorithm 2 is written, it fails: `Counterexamples/TwoCopy.lean` proves a game whose
   two-copy chain gives one agent's sign the stationary probability `350/503` where the
   posterior has `2/3`.
+- More than two agents. If a group of agents utters an exact sample of its own group
+  posterior and the other agents accept unanimously, each with its own likelihood
+  ratio, the posterior of all of them is reversible, stationary and the limit of the
+  chain (`groupExchange_isReversible`, `tendsto_tvDist_groupExchange`). This covers the
+  idealized inductive step of the recursive naming game, and gives an exact `N`-agent
+  protocol with one speaker and no recursion. Repeating two-agent exchanges does not
+  reach the `N`-agent posterior (`Counterexamples/Pairwise.lean`).
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
   two internal categories each and unknown local dictionaries from signs to categories,
   with uniform priors, so that no sign has a meaning in advance. With perception noise
@@ -69,7 +76,8 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 - Learning steps that only approximate the agent's conditional distribution
   (variational inference, gradient steps). The learning results assume exact invariance.
 - Anything about continuous representations, neural networks, or approximate inference.
-- The recursive naming game for more than two agents.
+- The recursive naming game with finitely many inner iterations, which is an
+  approximation; only its idealized exact step is proved.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
 - That agreement between agents implies correctness about the world.
 
@@ -89,6 +97,7 @@ LeanSymbolEmergence/
   Markov/MetropolisHastings.lean        mhAccept, mhKernel
   Distributed/TwoAgent.lean             Speaker, Listener, exchangeKernel
   Markov/Fiber.lean                     block updates: Gibbs, Metropolis-within-Gibbs
+  Distributed/MultiAgent.lean           N agents: group speakers, unanimous listeners
   NamingGame/MHNG.lean                  the MHNG communication step
   NamingGame/FullGame.lean              the game with private states and learning
   NamingGame/TwoCopy.lean               the literal two-copy algorithm

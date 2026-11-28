@@ -77,8 +77,11 @@ observation and duplicated evidence is planned under Priorities 8 and 11.
 
 See `docs/literature-review.md` for the list, in particular:
 
-- the recursive naming game for `N` agents (Inukai et al. 2023), whose theorems are
-  limit statements as the inner iteration count tends to infinity;
+- the recursive naming game for `N` agents (Inukai et al. 2023) with finitely many inner
+  iterations. Its theorems are limit statements as the inner iteration count tends to
+  infinity. `Distributed/MultiAgent.lean` proves the exact step that the paper's
+  induction relies on, under the assumption that the speaking group samples its group
+  posterior exactly; no statement is made about the error at finite iteration counts;
 - the free-energy formulations of the collective predictive coding papers, which
   contain definitions and a decomposition but no theorem;
 - the collective world model of Nomura et al. (2025), which has no sampler and no
