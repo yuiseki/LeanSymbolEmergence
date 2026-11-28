@@ -1,0 +1,16 @@
+name = "lean-symbol-emergence"
+version = "0.1.0"
+defaultTargets = ["LeanSymbolEmergence"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.unusedSectionVars = false
+
+[[lean_lib]]
+name = "LeanSymbolEmergence"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0"
