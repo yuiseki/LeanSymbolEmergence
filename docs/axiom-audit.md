@@ -31,7 +31,7 @@
 
 ## Result (2026-11-28, Lean 4.34.0, Mathlib v4.34.0)
 
-90 theorems audited. 89 depend on `[propext, Classical.choice, Quot.sound]`, and
+100 theorems audited. 99 depend on `[propext, Classical.choice, Quot.sound]`, and
 `SymbolEmergence.Minimal.prior_perm` depends on `[propext, Quot.sound]`. No other axiom
 appears.
 

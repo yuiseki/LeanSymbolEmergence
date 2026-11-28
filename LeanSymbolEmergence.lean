@@ -16,3 +16,5 @@ import LeanSymbolEmergence.NamingGame.TwoCopy
 import LeanSymbolEmergence.Counterexamples.TwoCopy
 import LeanSymbolEmergence.Distributed.MultiAgent
 import LeanSymbolEmergence.Counterexamples.Pairwise
+import LeanSymbolEmergence.Bayesian.Provenance
+import LeanSymbolEmergence.Counterexamples.DoubleCounting

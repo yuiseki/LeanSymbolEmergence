@@ -54,6 +54,10 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   idealized inductive step of the recursive naming game, and gives an exact `N`-agent
   protocol with one speaker and no recursion. Repeating two-agent exchanges does not
   reach the `N`-agent posterior (`Counterexamples/Pairwise.lean`).
+- Evidence that is not independent. Counting an observation twice is strictly
+  overconfident; the product of local posteriors that share evidence counts the shared
+  part twice, and dividing by the posterior given the shared part repairs it exactly;
+  data derived from an observation is no new evidence about the world.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
   two internal categories each and unknown local dictionaries from signs to categories,
   with uniform priors, so that no sign has a meaning in advance. With perception noise
@@ -91,6 +95,7 @@ LeanSymbolEmergence/
   Foundations/Normalize.lean            IsPMF, mass, normalize
   Bayesian/Posterior.lean               evidence, posterior, sequential = batch
   Bayesian/ConditionalIndependence.lean CondIndep, factorization of the posterior
+  Bayesian/Provenance.lean              duplicates, shared evidence, derived data
   Markov/Basic.lean                     IsStationary, IsReversible
   Markov/Convergence.lean               tvDist, Doeblin contraction, convergence
   Markov/Aperiodic.lean                 irreducible + aperiodic implies primitive

@@ -94,6 +94,18 @@ Conventions used in the table:
 | R4 | The recursive naming game with finitely many inner iterations `T`: its kernel, and a bound on the distance of its stationary law from the `N`-agent posterior | [RMHNG] calls it an approximation; no bound is given | | | R1 | | | Not Started |
 | R5 | [RMHNG] Theorems 1 and 2 as stated: convergence "to a MCMC sampler" as `T → ∞` | [RMHNG] | | | R4 | | needs a precise statement first; the paper's notion is informal | Not Started |
 
+## Priority 8: shared information and data provenance
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| S1 | Updating twice on the same observation is updating on the squared likelihood; it multiplies posterior odds by the likelihood ratio again and is strictly overconfident | standard | evidences ≠ 0; for strictness: positive prior and likelihood at the two values, and `l y < l x` | `SymbolEmergence.posterior_duplicate`, `SymbolEmergence.duplicate_odds`, `SymbolEmergence.duplicate_overconfident` | F5 | std | | Complete |
+| S2 | Treating one observation as two independent ones gives the correct posterior | (false) | | `SymbolEmergence.Counterexamples.duplicate_ne` | | std | correct `(1/2, 1/2)`, duplicated `(2/3, 1/3)`; harmless only for an uninformative observation (`posterior_duplicate_eq_of_const`) | Counterexample |
+| S3 | The normalized product of local posteriors that share a prior and common evidence is the joint posterior | (false) | | `SymbolEmergence.naive_fusion`, `SymbolEmergence.Counterexamples.naive_fusion_ne` | | std | `naive_fusion` says exactly what the product is: prior and common evidence enter twice | Counterexample |
+| S4 | Dividing the product of local posteriors by the posterior given the common evidence gives the joint posterior | standard (fusion of conditionally independent sources) | the three evidences ≠ 0; private evidence multiplicative, i.e. conditionally independent given the latent variable; the common posterior is known | `SymbolEmergence.fusion_div_common` | | std | two agents | Complete |
+| S5 | Data generated from an observation alone is no new evidence about the latent variable; using it as an independent observation is wrong | standard | generation probability ≠ 0 and independent of the latent variable | `SymbolEmergence.posterior_derived`, `SymbolEmergence.Counterexamples.synthetic_as_real_ne` | | std | says nothing against using synthetic data for learning a model; it concerns Bayesian updating of beliefs about the world | Complete |
+| S6 | Sequential updating equals batch updating for dependent observations when the second update uses `p(y ∣ x, w)` | standard (chain rule) | joint ≥ 0; first evidence ≠ 0 | `SymbolEmergence.posterior_general_sequential` | F5 | std | two observations | Complete |
+| S7 | A calculus of provenance: observations with recorded sources, and a fusion rule that is correct for any overlap structure | this project | | | | | | Not Started |
+
 ## Priority 4: minimal symbol emergence
 
 | ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
@@ -123,7 +135,7 @@ Conventions used in the table:
 | P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (see G1–G3, N8, N9) | Partial |
 | P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples (see R1–R5) | Partial |
 | P7 | Communication graphs | Not Started |
-| P8 | Shared information and data provenance (double counting, synthetic data) | Not Started |
+| P8 | Shared information and data provenance (double counting, synthetic data; see S1–S7) | Partial |
 | P9 | Temporal Bayesian world models (filtering, fusion) | Not Started |
 | P10 | Spatially explicit world models | Not Started |
 | P11 | Limits, impossibility results and counterexamples (M8, E7, E8 are first entries) | Partial |
@@ -142,3 +154,6 @@ Phase 2 rows will be split into individual claims when work on them starts.
   algorithm with learning steps does not keep the posterior, and the counterexample is
   now proved.
 - 2026-11-28: added the Priority 6 table (R1–R5). R1–R3 proved; R4, R5 open.
+- 2026-11-28: added the Priority 8 table (S1–S7). S1–S6 proved; S7 open. A first
+  choice of numbers for the S3 counterexample was rejected by the kernel: when
+  prior times common likelihood is uniform, counting it twice is harmless.
