@@ -18,3 +18,6 @@ import LeanSymbolEmergence.Distributed.MultiAgent
 import LeanSymbolEmergence.Counterexamples.Pairwise
 import LeanSymbolEmergence.Bayesian.Provenance
 import LeanSymbolEmergence.Counterexamples.DoubleCounting
+import LeanSymbolEmergence.Temporal.Filter
+import LeanSymbolEmergence.Spatial.Field
+import LeanSymbolEmergence.Counterexamples.Limits

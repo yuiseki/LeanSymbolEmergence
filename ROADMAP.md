@@ -26,14 +26,19 @@ of work and the intent.
   iterations as an approximation, with an error bound or a counterexample.
 - Priority 7: communication graphs (complete, chain, tree, ring, star, disconnected,
   dynamic): which structures recover the collective posterior, and double counting on
-  cycles.
-- Priority 8: shared information and data provenance: duplicated, derived and synthetic
-  observations; when products of local posteriors are wrong and how to correct them.
-- Priority 9: temporal Bayesian world models: prediction, filtering, smoothing, fusion
-  of simultaneous observations by several agents.
-- Priority 10: spatially explicit world models, as a separate application module on a
-  finite grid.
-- Priority 11: limits, impossibility results and counterexamples.
+  cycles. Not started; the pairwise counterexample and the unanimous exchange of
+  Priority 6 are the two ends it has to connect.
+- Priority 8: shared information and data provenance. Done: duplicated observations,
+  shared evidence and its correction, derived and synthetic data, sequential updating
+  under dependence. Next: a calculus of provenance for arbitrary overlap.
+- Priority 9: temporal Bayesian world models. Done: prediction, filtering, agreement
+  with the forward recursion, fusion of simultaneous observations. Next: the trajectory
+  sum, smoothing, posterior prediction.
+- Priority 10: spatially explicit world models, as a separate application module. Done:
+  fields, sensors with footprints, relabelling invariance, a `2 × 2` example. Next:
+  messages about single cells or regions in place of whole fields.
+- Priority 11: limits, impossibility results and counterexamples. Proved so far are
+  listed in the ledger; open: zero likelihoods, approximate local inference.
 
 The library stays generic. Geospatial applications are a separate module and add no
 dependency until one is needed.

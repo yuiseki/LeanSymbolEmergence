@@ -19,6 +19,7 @@ OUT = ROOT / "LeanSymbolEmergence" / "Axioms.lean"
 
 HEADER = '''import LeanSymbolEmergence
 import LeanSymbolEmergence.Examples.Chain
+import LeanSymbolEmergence.Examples.Grid
 import LeanSymbolEmergence.Examples.Rational
 
 /-!
@@ -48,6 +49,7 @@ def ledger_names():
 def main():
     names = ledger_names()
     probe = "import LeanSymbolEmergence\nimport LeanSymbolEmergence.Examples.Chain\n"
+    probe += "import LeanSymbolEmergence.Examples.Grid\n"
     probe += "import LeanSymbolEmergence.Examples.Rational\n"
     probe += "".join(f"#print axioms {n}\n" for n in names)
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=ROOT, delete=False) as f:

@@ -106,6 +106,41 @@ Conventions used in the table:
 | S6 | Sequential updating equals batch updating for dependent observations when the second update uses `p(y ∣ x, w)` | standard (chain rule) | joint ≥ 0; first evidence ≠ 0 | `SymbolEmergence.posterior_general_sequential` | F5 | std | two observations | Complete |
 | S7 | A calculus of provenance: observations with recorded sources, and a fusion rule that is correct for any overlap structure | this project | | | | | | Not Started |
 
+## Priority 9: temporal Bayesian world models
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| T1 | Chapman–Kolmogorov: multi-step prediction composes; prediction maps distributions to distributions | standard | kernel stochastic (for the second part) | `SymbolEmergence.chapman_kolmogorov`, `SymbolEmergence.predict_pow_add`, `SymbolEmergence.isPMF_predict` | | std | finite hidden Markov model, time-homogeneous kernel | Complete |
+| T2 | The sequential Bayes filter equals the posterior of the current state given the whole observation history | standard | initial mass one; every evidence along the way ≠ 0 (automatic for a stochastic kernel and positive likelihoods) | `SymbolEmergence.filter_eq_normalize_forward`, `SymbolEmergence.evidencesNeZero_of_pos`, `SymbolEmergence.forward_cons_apply` | F5 | std | the history posterior is expressed by the unnormalized forward recursion; its expansion as a sum over whole trajectories is proved for one step only | Partial |
+| T3 | Simultaneous, conditionally independent observations by two agents can be fused at once or in either order | standard | evidences ≠ 0 | `SymbolEmergence.filterStep_two_agents` | F5 | std | two agents | Complete |
+| T4 | Separate local updates of a common prediction give the centralized result when the prediction is divided out; the exchange protocol reaches the centralized filtering distribution | S4, D4 | evidences ≠ 0, prediction of mass one; for the protocol: prediction and likelihoods > 0 | `SymbolEmergence.filterStep_fusion_div_prior`, `SymbolEmergence.tendsto_tvDist_filter_exchange` | S4, D4 | std | one time step; agents share the same prediction | Complete |
+| T5 | Smoothing; posterior predictive distribution of future observations | standard | | | | | | Not Started |
+| T6 | Correspondence with the collective world model of [DCWM] | [DCWM] | | | | | [DCWM] is variational and has no exact statement to map; T3 and T4 are the exact counterparts of what it approximates | Not Started |
+
+## Priority 10: spatially explicit world models
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| U1 | A sensor's likelihood depends on the field only through the cells of its footprint | this project | none | `SymbolEmergence.Spatial.Sensor.lik_congr` | | std | finite set of cells; readings independent given the field | Complete |
+| U2 | A cell that no sensor covers is not identified: its posterior is as indifferent as the prior | this project | prior indifferent to the state of that cell | `SymbolEmergence.Spatial.posterior_update_unobserved`, `SymbolEmergence.Examples.cellProb_AB_11` | | std | a prior with spatial correlation would violate the assumption, and then unobserved cells are informed by observed ones | Complete |
+| U3 | Relabelling the cells (a change of coordinates or of spatial index), with prior, footprint and readings transported, does not change the inference | this project | the relabelling is a bijection | `SymbolEmergence.Spatial.Sensor.lik_relabel`, `SymbolEmergence.Spatial.posterior_relabel` | | std | bijective relabellings only; resampling to another resolution is a change of model | Complete |
+| U4 | Moving a footprint while keeping the readings is harmless | (false) | | `SymbolEmergence.Examples.moved_footprint_ne` | | std | `2 × 2` grid over `ℚ` | Counterexample |
+| U5 | Two agents observing different parts of a grid reach the centralized posterior of the field by the exchange protocol; exact values on a `2 × 2` grid | this project, using D4 | prior over fields and channels > 0 | `SymbolEmergence.Spatial.tendsto_tvDist_spatial_exchange`, `SymbolEmergence.Examples.grid_exchange_tendsto`, `SymbolEmergence.Examples.cellProb_A_00`, `SymbolEmergence.Examples.cellProb_AB_00`, `SymbolEmergence.Examples.cellProb_AB_10` | D4 | std | the unit of communication is a whole field, which does not scale; messages about single cells or regions are not formalized | Complete |
+| U6 | Local messages (per cell or region); metric structure, real coordinates and connection to LeanGeodesy, LeanGeospatial, LeanComputationalGeometry | | | | | | no dependency is added until one is needed | Not Started |
+
+## Priority 11: limits and counterexamples
+
+Counterexamples proved under other priorities: M8 (composition and reversibility), N9
+(per-agent copies of the sign), R3 (pairwise exchanges), S2, S3 (double counting), U4
+(moved footprint), and the non-identifiability results E7, E8, U2.
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| V1 | Detailed balance (or stationarity) implies convergence | (false) | | `SymbolEmergence.Counterexamples.one_isReversible`, `SymbolEmergence.Counterexamples.not_tendsto_one` | | std | the kernel that never moves | Counterexample |
+| V2 | Agents that agree, and whose naming game converges, are right about the world | (false) | | `SymbolEmergence.Counterexamples.wrong_model_joint_lt_single`, `SymbolEmergence.Counterexamples.right_model_joint`, `SymbolEmergence.Counterexamples.wrong_model_tendsto` | D4 | std | two agents sharing a wrong sensor model: pooling moves the true state from `1/4` to `1/10`, where the correct model gives `9/10` | Counterexample |
+| V3 | Convergence of the exchange protocol without positivity of the likelihoods | | | | | | open: with zero likelihoods the chain can be reducible; the behaviour also depends on the convention for a zero denominator in the acceptance ratio | Not Started |
+| V4 | Approximate local inference: distance of the stationary law from the posterior as a function of the local error | | | | | | | Not Started |
+
 ## Priority 4: minimal symbol emergence
 
 | ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
@@ -136,9 +171,9 @@ Conventions used in the table:
 | P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples (see R1–R5) | Partial |
 | P7 | Communication graphs | Not Started |
 | P8 | Shared information and data provenance (double counting, synthetic data; see S1–S7) | Partial |
-| P9 | Temporal Bayesian world models (filtering, fusion) | Not Started |
-| P10 | Spatially explicit world models | Not Started |
-| P11 | Limits, impossibility results and counterexamples (M8, E7, E8 are first entries) | Partial |
+| P9 | Temporal Bayesian world models (filtering, fusion; see T1–T6) | Partial |
+| P10 | Spatially explicit world models (see U1–U6) | Partial |
+| P11 | Limits, impossibility results and counterexamples (see V1–V4 and the list above them) | Partial |
 
 Phase 2 rows will be split into individual claims when work on them starts.
 
@@ -157,3 +192,7 @@ Phase 2 rows will be split into individual claims when work on them starts.
 - 2026-11-28: added the Priority 8 table (S1–S7). S1–S6 proved; S7 open. A first
   choice of numbers for the S3 counterexample was rejected by the kernel: when
   prior times common likelihood is uniform, counting it twice is harmless.
+- 2026-11-28: added the Priority 9, 10 and 11 tables (T1–T6, U1–U6, V1–V4). T2 is
+  marked Partial, not Complete: the filter is proved equal to the normalized forward
+  recursion, but the forward recursion is identified with the sum over trajectories for
+  one step only.

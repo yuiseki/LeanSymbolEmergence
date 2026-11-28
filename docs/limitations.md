@@ -70,8 +70,22 @@ What the formalization does not cover, and what should not be read into it.
 
 Convergence of the naming game means that the agents' shared sign follows the posterior
 given both agents' data under both agents' models. It says nothing about whether those
-models are right about the world. A formal treatment of misspecified models, biased
-observation and duplicated evidence is planned under Priorities 8 and 11.
+models are right about the world. `Counterexamples/Limits.lean` proves an instance: two
+agents who share a wrong sensor model become more confident in the wrong state when they
+pool their data, and their naming game converges to that posterior.
+
+## Time and space
+
+- The temporal module covers one hidden Markov chain with a fixed kernel. The filter is
+  proved equal to the normalized forward recursion; the identification of the forward
+  recursion with a sum over whole trajectories is proved for one step only. Smoothing
+  and prediction of future observations are not formalized.
+- The spatial module is a finite set of cells without metric structure. The unit of
+  communication between agents is a whole field, which is exponential in the number of
+  cells; this shows what the exact answer is, not how to compute it at scale.
+- Invariance is proved for bijective relabellings of cells. Reprojection or resampling
+  between grids of different resolution is not a bijection of cells; it is a change of
+  the observation model, and nothing here says it preserves the inference.
 
 ## Statements of the literature that are not formalized
 

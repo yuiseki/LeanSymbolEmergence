@@ -58,6 +58,16 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   overconfident; the product of local posteriors that share evidence counts the shared
   part twice, and dividing by the posterior given the shared part repairs it exactly;
   data derived from an observation is no new evidence about the world.
+- Time. For a finite hidden Markov model: Chapman–Kolmogorov, the Bayes filter, its
+  agreement with the normalized forward recursion over the whole history, fusion of
+  simultaneous observations by two agents, and the exchange protocol as an observation
+  update.
+- Space, as a separate application module. Fields on a finite set of cells, sensors
+  with footprints, non-identifiability of unobserved cells, invariance of the inference
+  under relabelling of the cells, and a `2 × 2` grid observed by two agents with exact
+  posterior values.
+- Limits. Detailed balance without convergence; agents that agree, converge, and are
+  wrong because they share a wrong model.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
   two internal categories each and unknown local dictionaries from signs to categories,
   with uniform priors, so that no sign has a meaning in advance. With perception noise
@@ -103,6 +113,8 @@ LeanSymbolEmergence/
   Distributed/TwoAgent.lean             Speaker, Listener, exchangeKernel
   Markov/Fiber.lean                     block updates: Gibbs, Metropolis-within-Gibbs
   Distributed/MultiAgent.lean           N agents: group speakers, unanimous listeners
+  Temporal/Filter.lean                  hidden Markov models: prediction, filtering, fusion
+  Spatial/Field.lean                    fields, sensors, footprints, relabelling
   NamingGame/MHNG.lean                  the MHNG communication step
   NamingGame/FullGame.lean              the game with private states and learning
   NamingGame/TwoCopy.lean               the literal two-copy algorithm
