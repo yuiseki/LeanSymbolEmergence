@@ -72,9 +72,17 @@ Conventions used in the table:
 | N5 | Convergence to the joint posterior of the sign | not stated in [MHNG] | as N3 | `SymbolEmergence.MHNG.mhng_tendsto`, `SymbolEmergence.MHNG.mhng_round_tendsto` | D4, D6 | std | as N1 | Complete |
 | N6 | Role exchange preserves the posterior | [MHNG] (prose) | as N3 | `SymbolEmergence.MHNG.mhng_swap_isStationary` | D5 | std | as N1 | Complete |
 | N7 | Given the internal representations, the observations do not change the posterior of the sign | implicit in [MHNG] App. A.1 | `P(o∣z) ≠ 0` at the realized values | `SymbolEmergence.MHNG.signPosteriorGivenObs_eq` | | std | | Complete |
-| N8 | The whole game, with learning (`θ`, `φ`) and perception (`z`) steps, is an MH sampler of `P(w, z, θ, φ ∣ o)` | [MHNG] Theorem 1 | exact conditionals | | | | planned under Priority 5 | Not Started |
-| N9 | The literal Algorithm 2 of [MHNG], in which each agent keeps its own copy `w^A`, `w^B` of the signs, leaves the joint posterior invariant | not proved in [MHNG] (our reading) | | | | | open; may be false as stated | Not Started |
+| N8 | The whole game, with learning (`θ`, `φ`) and perception (`z`) steps, leaves `P(w, z, θ, φ ∣ o)` invariant and converges to it | [MHNG] Theorem 1 ("is an MH sampler"; invariance and convergence are not stated there) | a single shared sign; local updates exactly invariant for the agent's own conditional; prior and private factors > 0; convergence: exact resampling | `SymbolEmergence.MHNG.Game.talkAB_isStationary`, `SymbolEmergence.MHNG.Game.updateA_isStationary`, `SymbolEmergence.MHNG.Game.round_isStationary`, `SymbolEmergence.MHNG.Game.gibbsRound_pos`, `SymbolEmergence.MHNG.Game.tendsto_tvDist_gibbsRound` | G1, G2, D3 | std | one object; finite private state spaces; the private state is an abstract type, so separate Gibbs steps for `z`, `θ`, `φ` enter through the hypothesis of `updateA_isStationary`. Approximate learning is not covered | Complete |
+| N9 | The literal Algorithm 2 of [MHNG], in which each agent keeps its own copy `w^A`, `w^B` of the signs, samples from the joint posterior | not proved in [MHNG] (our reading of Algorithm 2) | (false in general) | `SymbolEmergence.Counterexamples.twoCopy_margSignA_ne_signMarginal`, `SymbolEmergence.Counterexamples.twoCopyStat_unique`, `SymbolEmergence.Counterexamples.twoCopyStat_margSignB`, `SymbolEmergence.Counterexamples.twoCopyStat_margSignA` | G1 | std | a game over `ℚ` with two signs where only `B` has a private state: the unique stationary law gives `B`'s copy the posterior marginal `2/3` and `A`'s copy `350/503`. Without learning steps each copy is the single-sign chain and N5 applies | Counterexample |
 | N10 | `D` objects with per-object communication | [MHNG] Algorithm 2 | | | | | the sign of one object at a time is covered by N1–N6; the product over objects is not written down | Not Started |
+
+## Priority 5: joint inference and learning
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| G1 | A kernel that updates one block of the state and is reversible (stationary) for each conditional is reversible (stationary) for the joint: correctness of Gibbs and Metropolis-within-Gibbs | standard | none | `SymbolEmergence.liftFiber_isReversible`, `SymbolEmergence.liftFiber_isStationary` | | std | finite; the block structure is any equivalence `S ≃ F × C` | Complete |
+| G2 | Exact resampling from a conditional leaves it invariant | standard | weights ≥ 0 with positive mass (for stochasticity) | `SymbolEmergence.gibbsKernel_isReversible`, `SymbolEmergence.gibbsKernel_isStationary` | | std | | Complete |
+| G3 | The minimal emergence model with the local dictionaries sampled by the agents (representation learning), as an instance of the game with private states | this project | | | N8 | | planned next | Not Started |
 
 ## Priority 4: minimal symbol emergence
 
@@ -102,7 +110,7 @@ Conventions used in the table:
 
 | ID | Topic | Status |
 |---|---|---|
-| P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (includes N8) | Not Started |
+| P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (see G1–G3, N8, N9) | Partial |
 | P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples | Not Started |
 | P7 | Communication graphs | Not Started |
 | P8 | Shared information and data provenance (double counting, synthetic data) | Not Started |
@@ -118,3 +126,8 @@ Phase 2 rows will be split into individual claims when work on them starts.
   the Phase 2 placeholders. N9 and N10 were added after reading [MHNG] Algorithm 2: the
   paper's proof treats the sign as a single variable, the algorithm keeps one copy per
   agent.
+- 2026-11-28: after v0.1.0. Added the Priority 5 table (G1–G3). N8 changed from
+  Not Started to Complete in the single-sign form, with its scope stated. N9 changed from
+  Not Started to Counterexample: an exact computation showed that the two-copy
+  algorithm with learning steps does not keep the posterior, and the counterexample is
+  now proved.

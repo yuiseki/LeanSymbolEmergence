@@ -31,9 +31,13 @@
 
 ## Result (2026-11-28, Lean 4.34.0, Mathlib v4.34.0)
 
-71 theorems audited. 70 depend on `[propext, Classical.choice, Quot.sound]`, and
+84 theorems audited. 83 depend on `[propext, Classical.choice, Quot.sound]`, and
 `SymbolEmergence.Minimal.prior_perm` depends on `[propext, Quot.sound]`. No other axiom
 appears.
+
+Some finite counterexamples over `ℚ` are proved by `decide +kernel`: the proposition is
+decided by evaluating its `Decidable` instance in the Lean kernel. This is ordinary
+kernel reduction and adds no axiom, unlike `native_decide`, which is forbidden here.
 
 ## What the audit does not show
 

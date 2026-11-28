@@ -10,3 +10,7 @@ import LeanSymbolEmergence.Emergence.Dictionary
 import LeanSymbolEmergence.Emergence.Minimal
 import LeanSymbolEmergence.Markov.Aperiodic
 import LeanSymbolEmergence.Counterexamples.Composition
+import LeanSymbolEmergence.Markov.Fiber
+import LeanSymbolEmergence.NamingGame.FullGame
+import LeanSymbolEmergence.NamingGame.TwoCopy
+import LeanSymbolEmergence.Counterexamples.TwoCopy

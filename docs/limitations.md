@@ -16,15 +16,22 @@ What the formalization does not cover, and what should not be read into it.
 
 ## The naming game
 
-- Only the communication step for the sign of one object is formalized, with the
-  internal representations `z` and local parameters `φ` held fixed
-  (`LeanSymbolEmergence/NamingGame/MHNG.lean`). The agents' learning and perception
-  steps, and hence Theorem 1 of Taniguchi et al. (2023) for the whole game, are not yet
-  formalized (ledger item N8).
-- The state of the chain is a single sign: the listener's current sign. Algorithm 2 of
-  the paper lets each agent keep its own copy `w^A`, `w^B`; the paper's proof treats `w`
-  as one variable and so do we. Whether the literal two-copy algorithm leaves the joint
-  posterior invariant is not settled here (ledger item N9).
+- The game is formalized for the sign of one object. `NamingGame/MHNG.lean` treats the
+  communication step with the internal representations and parameters fixed;
+  `NamingGame/FullGame.lean` adds the agents' private states and their local updates
+  (learning and perception) and proves invariance of, and convergence to, the joint
+  posterior (ledger item N8). The local updates must be exactly invariant for the
+  agent's own conditional distribution. A learning step that only approximates it is
+  not covered.
+- Those results are for a chain with a single shared sign. Algorithm 2 of the paper is
+  written with one copy of the sign per agent (`w^A`, `w^B`). For that literal chain
+  the result is false once the agents learn: `Counterexamples/TwoCopy.lean` gives a
+  game in which the unique stationary law of the two-copy round gives agent `A`'s sign
+  the marginal `350/503` where the posterior has `2/3` (ledger item N9). The paper's
+  proof treats the sign as one variable, so this does not contradict its Theorem 1; it
+  says that the theorem is about the single-sign chain. In a decentralized
+  implementation the single-sign chain requires both agents to hold the same current
+  sign, for instance by the listener reporting whether it accepted.
 - Detailed balance, stationarity and convergence are proved here under positivity of the
   prior and of both local likelihoods. The paper states none of the three; they are
   standard consequences of Metropolis–Hastings theory under those assumptions, and they

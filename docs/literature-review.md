@@ -70,8 +70,8 @@ Lean correspondence: `LeanSymbolEmergence/NamingGame/MHNG.lean`.
 | Theorem 1, the `w` step | `MHNG.mhng_kernel_eq` | the communication step is the MH kernel for `P(w ∣ z^A, z^B, φ^A, φ^B)` |
 | not stated | `MHNG.mhng_isReversible`, `mhng_isStationary`, `mhng_tendsto` | strengthening, from standard MH theory, under positivity |
 | prose: role alternation | `MHNG.mhng_swap_isStationary`, `mhng_round_isStationary`, `mhng_round_tendsto` | proved for the single-sign chain |
-| Theorem 1, the full game | none | not formalized (ledger N8) |
-| Algorithm 2, literal two-copy version | none | not formalized; open (ledger N9) |
+| Theorem 1, the full game | `MHNG.Game.round_isStationary`, `MHNG.Game.tendsto_tvDist_gibbsRound` | proved for a single shared sign, one object, finite spaces, exact local updates; invariance and convergence are strengthenings |
+| Algorithm 2, literal two-copy version | `Counterexamples.twoCopy_margSignA_ne_signMarginal` | counterexample: with learning steps, the two-copy chain does not keep the posterior (ledger N9) |
 
 ## [RMHNG] Recursive Metropolis–Hastings naming game
 

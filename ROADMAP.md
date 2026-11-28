@@ -16,8 +16,10 @@ of work and the intent.
 - Priority 5: joint inference and representation learning. A joint posterior over
   signs, latent representations, local dictionaries and parameters; Gibbs and
   Metropolis-within-Gibbs; conditions under which local updates and sign exchange
-  preserve the same target. This includes Theorem 1 of the MHNG paper for the whole
-  game, and the question whether the literal two-copy Algorithm 2 is correct.
+  preserve the same target. Done so far: the block-update principle, the game with
+  private states and exact local updates (Theorem 1 of the MHNG paper in single-sign
+  form, with convergence), and a counterexample for the literal two-copy Algorithm 2.
+  Next: the minimal emergence model with sampled dictionaries as an instance.
 - Priority 6: the recursive naming game for `N` agents. First the idealized version with
   exact sampling from partial posteriors, then finite inner iterations as an
   approximation, with counterexamples.

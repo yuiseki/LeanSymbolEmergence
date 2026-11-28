@@ -38,6 +38,15 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   and the communicated sign.
 - The naming game. The communication step of MHNG, with the correspondence to the paper
   documented in `LeanSymbolEmergence/NamingGame/MHNG.lean`.
+- The naming game with learning. With the agents' private states (representations,
+  parameters) in the chain, any local update that is exactly invariant for the agent's
+  own conditional leaves the joint posterior invariant (`Game.updateA_isStationary`),
+  a full round does too, and with exact resampling the game converges to the joint
+  posterior of signs and private states. This holds for a chain with one shared sign.
+  For the version in which each agent keeps its own copy of the sign, as the paper's
+  Algorithm 2 is written, it fails: `Counterexamples/TwoCopy.lean` proves a game whose
+  two-copy chain gives one agent's sign the stationary probability `350/503` where the
+  posterior has `2/3`.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
   two internal categories each and unknown local dictionaries from signs to categories,
   with uniform priors, so that no sign has a meaning in advance. With perception noise
@@ -57,8 +66,8 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 
 ## What is not proved
 
-- The agents' learning and perception steps, and hence Theorem 1 of the MHNG paper for
-  the whole game. Only the communication step is formalized.
+- Learning steps that only approximate the agent's conditional distribution
+  (variational inference, gradient steps). The learning results assume exact invariance.
 - Anything about continuous representations, neural networks, or approximate inference.
 - The recursive naming game for more than two agents.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
@@ -79,7 +88,10 @@ LeanSymbolEmergence/
   Markov/Aperiodic.lean                 irreducible + aperiodic implies primitive
   Markov/MetropolisHastings.lean        mhAccept, mhKernel
   Distributed/TwoAgent.lean             Speaker, Listener, exchangeKernel
+  Markov/Fiber.lean                     block updates: Gibbs, Metropolis-within-Gibbs
   NamingGame/MHNG.lean                  the MHNG communication step
+  NamingGame/FullGame.lean              the game with private states and learning
+  NamingGame/TwoCopy.lean               the literal two-copy algorithm
   Emergence/Dictionary.lean             sign systems with unknown local dictionaries
   Emergence/Minimal.lean                the 2 x 2 x 2 example
   Counterexamples/                      claims that fail
