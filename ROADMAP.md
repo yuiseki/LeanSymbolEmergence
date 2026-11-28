@@ -69,8 +69,9 @@ under which this fails.
   unconditional convergence, disconnection under local updates and its repair by a
   block update. Open: a general criterion for which blocks connect a constrained
   support.
-- Approximate kernels (next): perturbation bounds, applied to the recursive naming game
-  with finitely many inner iterations.
+- Approximate kernels (done): perturbation bounds; a recursive naming game with
+  restarted inner chains. Open: inner chains that keep their state (extended state
+  space); computable contraction constants.
 - An integrated demonstrator combining the above on one model.
 
 The library stays generic. Geospatial applications are a separate module and add no

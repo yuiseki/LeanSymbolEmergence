@@ -16,6 +16,8 @@ import LeanSymbolEmergence.Counterexamples.Composition
 import LeanSymbolEmergence.Markov.Fiber
 import LeanSymbolEmergence.Markov.ProposeAccept
 import LeanSymbolEmergence.Markov.Support
+import LeanSymbolEmergence.Markov.Perturbation
+import LeanSymbolEmergence.Distributed.Recursive
 import LeanSymbolEmergence.Counterexamples.HardConstraints
 import LeanSymbolEmergence.NamingGame.FullGame
 import LeanSymbolEmergence.NamingGame.TwoCopy

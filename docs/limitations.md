@@ -89,6 +89,16 @@ What the formalization does not cover, and what should not be read into it.
   summary whose sources are unknown, the true likelihood is a sum over the possible
   sources and is not produced by any operation on identifier sets.
 
+## Approximation
+
+- The perturbation bounds of `Markov/Perturbation.lean` are stated with the one-step
+  Doeblin constant `δ` of the exact kernel. They are correct for any `δ > 0`, but `δ`
+  can be very small, and then `η/δ` is a weak bound. Sharper constants (spectral gap,
+  ergodicity coefficients of powers) are not formalized.
+- The error `η` of an approximate kernel is a hypothesis. Nothing here computes it for
+  a variational or neural approximation.
+- In the recursive naming game the constant `δ` is shown to exist and is not computed.
+
 ## Agreement is not truth
 
 Convergence of the naming game means that the agents' shared sign follows the posterior
@@ -143,7 +153,10 @@ See `docs/literature-review.md` for the list, in particular:
   iterations. Its theorems are limit statements as the inner iteration count tends to
   infinity. `Distributed/MultiAgent.lean` proves the exact step that the paper's
   induction relies on, under the assumption that the speaking group samples its group
-  posterior exactly; no statement is made about the error at finite iteration counts;
+  posterior exactly. `Distributed/Recursive.lean` bounds the error at finite iteration
+  counts for a simplified variant in which every inner chain is restarted from a fixed
+  law, so that proposals do not depend on the past. The published algorithm keeps the
+  inner state; nothing is proved about it at finite iteration counts;
 - the free-energy formulations of the collective predictive coding papers, which
   contain definitions and a decomposition but no theorem;
 - the collective world model of Nomura et al. (2025), which has no sampler and no

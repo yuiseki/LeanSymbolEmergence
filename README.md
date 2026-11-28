@@ -115,6 +115,13 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   means no posterior exists. A constraint "two cells are equal" splits the support for
   single-cell updates, and a block update of both cells repairs it
   (`Markov/Support.lean`, `Counterexamples/HardConstraints.lean`).
+- Approximate kernels. If the kernel that is run is within `η` of the exact one, row by
+  row, and the exact one has Doeblin constant `δ`, the law after `n` steps is within
+  `(1 - δ)^n + η/δ` of the exact stationary law, and any stationary law of the
+  approximate kernel is within `η/δ` (`Markov/Perturbation.lean`). Applied to a
+  recursive naming game whose inner chains are restarted and run for `T` steps: the
+  error at depth `d` is at most `(1 - δ)^T Σ_{j<d} (1/δ)^j`, at a cost of
+  `T + … + T^d` judgments per sample (`Distributed/Recursive.lean`).
 - Limits. Detailed balance without convergence; agents that agree, converge, and are
   wrong because they share a wrong model.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
@@ -139,10 +146,10 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 - Learning steps that only approximate the agent's conditional distribution
   (variational inference, gradient steps). The learning results assume exact invariance.
 - Anything about continuous representations, neural networks, or approximate inference.
-- The recursive naming game with finitely many inner iterations, which is an
-  approximation; only its idealized exact step is proved.
+- The recursive naming game of Inukai et al. with finitely many inner iterations, in
+  which the inner games keep their state. The error bound here is for a simplified
+  variant with restarted inner chains.
 - Asynchronous or concurrent updates, message loss and changing communication graphs.
-- Error bounds for approximate kernels.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
 - That agreement between agents implies correctness about the world.
 
@@ -166,6 +173,8 @@ LeanSymbolEmergence/
   Markov/Fiber.lean                     block updates: Gibbs, Metropolis-within-Gibbs
   Markov/ProposeAccept.lean             propose-accept kernels, factorized acceptance
   Markov/Support.lean                   zero weights: invariant supports, restricted convergence
+  Markov/Perturbation.lean              error bounds for approximate kernels
+  Distributed/Recursive.lean            recursive naming game with finitely many inner steps
   Bayesian/Predictive.lean              posterior predictive, Brier score
   Distributed/MultiAgent.lean           N agents: group speakers, unanimous listeners
   Distributed/CommGraph.lean            flooding, spanning-tree rounds, disconnected graphs
