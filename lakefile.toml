@@ -9,6 +9,7 @@ weak.linter.unusedSectionVars = false
 
 [[lean_lib]]
 name = "LeanSymbolEmergence"
+globs = ["LeanSymbolEmergence.*"]
 
 [[require]]
 name = "mathlib"

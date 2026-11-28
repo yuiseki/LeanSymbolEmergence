@@ -8,3 +8,5 @@ import LeanSymbolEmergence.Distributed.TwoAgent
 import LeanSymbolEmergence.NamingGame.MHNG
 import LeanSymbolEmergence.Emergence.Dictionary
 import LeanSymbolEmergence.Emergence.Minimal
+import LeanSymbolEmergence.Markov.Aperiodic
+import LeanSymbolEmergence.Counterexamples.Composition

@@ -1,0 +1,120 @@
+# Theorem coverage ledger
+
+This ledger lists every mathematical claim the project sets out to formalize, and where
+it stands. It is checked by `make verify`: every Lean name written here as
+`SymbolEmergence.…` must exist, must be in the axiom audit
+(`LeanSymbolEmergence/Axioms.lean`), and the audit must contain no other names.
+
+Status values: `Not Started`, `Partial`, `Complete`, `Counterexample`, `Blocked`.
+
+- `Complete` means the stated claim is proved in Lean, under exactly the assumptions in
+  the "Assumptions" column, with no `sorry`.
+- `Counterexample` means the claim is false in general and a counterexample is proved.
+- A definition alone never makes an item `Complete`.
+
+Conventions used in the table:
+
+- `K` is any linearly ordered field (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`),
+  so a statement over `K` holds over `ℝ` and over `ℚ`. Limits are over `ℝ`.
+- All state spaces are finite types.
+- Axioms: "std" means the theorem depends on no axioms beyond Lean's standard
+  `propext`, `Classical.choice`, `Quot.sound`. The exact list per theorem is in
+  `LeanSymbolEmergence/Axioms.lean`; see `docs/axiom-audit.md`.
+- References: [MHNG] = Taniguchi et al. 2023 (arXiv:2205.12392v2); [RMHNG] = Inukai et al.
+  2023; [CPC] = Taniguchi 2024; [CPC-MS] = Taniguchi et al. 2025; [DCWM] = Nomura et al.
+  2025; "standard" = textbook material (e.g. Levin–Peres–Wilmer, *Markov Chains and
+  Mixing Times*; Hastings 1970). See `docs/literature-review.md`.
+
+## Priority 0: mathematical foundations
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| F1 | Normalizing non-negative weights gives a probability distribution | standard | weights ≥ 0, total mass > 0 | `SymbolEmergence.isPMF_normalize` | | std | finite types, any `K` | Complete |
+| F2 | The normalizing constant is positive iff some weight is positive; the evidence is positive iff some latent value has positive prior and likelihood | standard | weights ≥ 0 | `SymbolEmergence.mass_pos_iff`, `SymbolEmergence.evidence_pos_iff` | | std | | Complete |
+| F3 | The Bayesian posterior is a probability distribution | standard | prior ≥ 0, likelihood ≥ 0, evidence > 0 | `SymbolEmergence.isPMF_posterior` | F1 | std | likelihood is any non-negative function of the latent variable | Complete |
+| F4 | For two observations conditionally independent given the latent variable, the posterior is the Bayes posterior for the product likelihood `p(x∣w) p(y∣w)`; the generative model `w, x∣w, y∣w` is conditionally independent | standard | joint ≥ 0; for the generative model: conditionals sum to one | `SymbolEmergence.CondIndep.posterior_eq`, `SymbolEmergence.condIndep_generativeJoint`, `SymbolEmergence.isPMF_generativeJoint` | | std | two observations; `n` observations are covered only in product-likelihood form (F5) | Complete |
+| F5 | Sequential Bayesian updating equals batch updating on the product likelihood | standard | two updates: first evidence ≠ 0. `n` updates: prior a distribution, likelihoods ≥ 0, total evidence > 0 | `SymbolEmergence.posterior_posterior`, `SymbolEmergence.updateAll_eq_posterior_prod`, `SymbolEmergence.CondIndep.posterior_eq_sequential` | F3 | std | likelihoods must multiply, i.e. observations conditionally independent given the latent variable | Complete |
+| F6 | The result of sequential updating does not depend on the order of the observations | standard | as F5 | `SymbolEmergence.posterior_comm`, `SymbolEmergence.updateAll_perm` | F5 | std | | Complete |
+
+## Priority 1: Metropolis–Hastings
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| M1 | The MH acceptance probability lies in `[0, 1]` | Hastings 1970 | target ≥ 0, proposal ≥ 0 (for the lower bound) | `SymbolEmergence.mhAccept_nonneg`, `SymbolEmergence.mhAccept_le_one` | | std | division by zero is zero; see the module docstring | Complete |
+| M2 | The MH kernel, with self-transition on rejection, is a stochastic kernel | Hastings 1970 | target ≥ 0, proposal stochastic | `SymbolEmergence.mhKernel_mem_rowStochastic` | M1 | std | | Complete |
+| M3 | The MH kernel satisfies detailed balance for the target | Hastings 1970 | target ≥ 0, proposal ≥ 0; no positivity, no normalization | `SymbolEmergence.mhKernel_isReversible` | | std | | Complete |
+| M4 | Detailed balance implies stationarity; the target is stationary for MH | standard | kernel stochastic | `SymbolEmergence.IsReversible.isStationary`, `SymbolEmergence.mhKernel_isStationary` | M2, M3 | std | | Complete |
+| M5 | A finite chain converges in total variation to its stationary distribution from any initial distribution | standard (Doeblin) | (a) minorization `m y ≤ P x y` with `∑ m > 0`; or (b) all entries positive; or (c) primitive; or (d) irreducible and aperiodic at one state. For MH: target > 0, proposal > 0 | `SymbolEmergence.tvDist_vecMul_le`, `SymbolEmergence.tvDist_vecMul_pow_le`, `SymbolEmergence.tendsto_tvDist_vecMul_pow`, `SymbolEmergence.tendsto_tvDist_of_pos`, `SymbolEmergence.tendsto_tvDist_of_isPrimitive`, `SymbolEmergence.isPrimitive_of_irreducible_of_aperiodicAt`, `SymbolEmergence.tendsto_tvDist_of_irreducible_of_aperiodicAt`, `SymbolEmergence.tendsto_tvDist_mhKernel` | M4 | std | the geometric bound `(1-δ)^n` holds over any `K`; no optimal rate, no spectral gap. For MH only the positive case is instantiated | Complete |
+| M6 | The stationary distribution is unique under a minorization | standard | `∑ m > 0` | `SymbolEmergence.IsStationary.unique_of_minorization` | M5 | std | | Complete |
+| M7 | Composition and mixture of kernels preserve stationarity; mixture preserves detailed balance | standard | none | `SymbolEmergence.IsStationary.mul`, `SymbolEmergence.IsStationary.convexCombo`, `SymbolEmergence.IsReversible.convexCombo` | | std | | Complete |
+| M8 | Composition of reversible kernels is reversible | (false) | | `SymbolEmergence.Counterexamples.swap01_mul_swap12_not_isReversible` | | std | counterexample on three states over `ℚ` | Counterexample |
+
+## Priority 2: decentralized Bayesian inference, two agents
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| D1 | The MH acceptance probability for the centralized target `∝ prior·likA·likB` with proposal `∝ prior·likA` equals the listener's `min(1, likB w'/likB w)` | [MHNG] App. A.1 | speaker evidence ≠ 0; `prior·likA ≠ 0` at the current and the proposed sign | `SymbolEmergence.mhAccept_eq_listenerOf` | | std | no assumption on `likB` | Complete |
+| D2 | The decentralized protocol and centralized MH have the same transition kernel | [MHNG] Theorem 1 (as "is an MH sampler") | `prior·likA ≠ 0` everywhere, speaker evidence ≠ 0 | `SymbolEmergence.exchangeKernel_eq_mhKernel` | D1 | std | | Complete |
+| D3 | The centralized posterior is reversible and stationary for the protocol | not stated in [MHNG]; standard MH | prior, likA, likB > 0 | `SymbolEmergence.exchangeKernel_isReversible`, `SymbolEmergence.exchangeKernel_isStationary` | D2, M3, M4 | std | positivity is stronger than needed for stationarity alone | Complete |
+| D4 | The protocol converges to the centralized posterior from any initial distribution | not stated in [MHNG] | prior, likA, likB > 0 | `SymbolEmergence.tendsto_tvDist_exchangeKernel` | D3, M5 | std | zero likelihoods are not covered | Complete |
+| D5 | Exchanging speaker and listener preserves the same target | [MHNG] (prose) | prior, likA, likB > 0 | `SymbolEmergence.exchangeKernel_swap_isStationary` | D3 | std | | Complete |
+| D6 | The composition and every mixture of the two directions keep the target stationary, and converge | [MHNG] (prose: turn-taking) | prior, likA, likB > 0; mixture weight in `[0,1]` for convergence | `SymbolEmergence.alternating_isStationary`, `SymbolEmergence.mixture_isStationary`, `SymbolEmergence.tendsto_tvDist_alternating`, `SymbolEmergence.tendsto_tvDist_mixture` | D5, M7, M5 | std | the composition is not claimed reversible (M8) | Complete |
+| D7 | Speaker and listener use only local information and the communicated sign | [MHNG] (prose) | none | `SymbolEmergence.speakerOf_congr`, `SymbolEmergence.listenerOf_congr` | | std | the guarantee is the type of `speakerOf`, `listenerOf`, `exchangeKernel`; the two lemmas restate it. The shared prior is common knowledge | Complete |
+
+## Priority 3: Metropolis–Hastings naming game
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| N1 | Acceptance equivalence for MH-communication | [MHNG] App. A.1, Eqs. (7)–(12); [RMHNG] Cor. 3.1 | as D1 | `SymbolEmergence.MHNG.mhng_acceptance_eq` | D1 | std | one object `d`; `z`, `φ` fixed | Complete |
+| N2 | MH-communication is the centralized MH kernel | [MHNG] Theorem 1 (the `w` step) | as D2 | `SymbolEmergence.MHNG.mhng_kernel_eq` | D2 | std | as N1 | Complete |
+| N3 | Detailed balance | not stated in [MHNG] | prior, local likelihoods > 0 | `SymbolEmergence.MHNG.mhng_isReversible` | D3 | std | as N1 | Complete |
+| N4 | `P(w ∣ z^A, z^B, φ^A, φ^B)` is stationary | not stated in [MHNG] | as N3 | `SymbolEmergence.MHNG.mhng_isStationary`, `SymbolEmergence.MHNG.mhng_round_isStationary` | D3, D6 | std | as N1 | Complete |
+| N5 | Convergence to the joint posterior of the sign | not stated in [MHNG] | as N3 | `SymbolEmergence.MHNG.mhng_tendsto`, `SymbolEmergence.MHNG.mhng_round_tendsto` | D4, D6 | std | as N1 | Complete |
+| N6 | Role exchange preserves the posterior | [MHNG] (prose) | as N3 | `SymbolEmergence.MHNG.mhng_swap_isStationary` | D5 | std | as N1 | Complete |
+| N7 | Given the internal representations, the observations do not change the posterior of the sign | implicit in [MHNG] App. A.1 | `P(o∣z) ≠ 0` at the realized values | `SymbolEmergence.MHNG.signPosteriorGivenObs_eq` | | std | | Complete |
+| N8 | The whole game, with learning (`θ`, `φ`) and perception (`z`) steps, is an MH sampler of `P(w, z, θ, φ ∣ o)` | [MHNG] Theorem 1 | exact conditionals | | | | planned under Priority 5 | Not Started |
+| N9 | The literal Algorithm 2 of [MHNG], in which each agent keeps its own copy `w^A`, `w^B` of the signs, leaves the joint posterior invariant | not proved in [MHNG] (our reading) | | | | | open; may be false as stated | Not Started |
+| N10 | `D` objects with per-object communication | [MHNG] Algorithm 2 | | | | | the sign of one object at a time is covered by N1–N6; the product over objects is not written down | Not Started |
+
+## Priority 4: minimal symbol emergence
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| E1 | Marginalizing the unknown local dictionaries gives a legitimate likelihood, and the marginal of the joint posterior over (sign system, dictionaries) is the posterior of the sign system | this project | none for the identity; ≥ 0 for non-negativity | `SymbolEmergence.sum_fullPosterior`, `SymbolEmergence.Observer.lik_nonneg` | | std | finite objects, signs, categories | Complete |
+| E2 | The prior on sign systems is symmetric under permutations of the signs | this project | uniform prior | `SymbolEmergence.Minimal.prior_perm` | | std | minimal model | Complete |
+| E3 | The posterior is invariant under permutations of the signs | this project | dictionary prior and sign-system prior invariant under the permutation | `SymbolEmergence.Observer.lik_perm`, `SymbolEmergence.posterior_perm`, `SymbolEmergence.Minimal.jointPosterior_perm` | | std | general model and minimal model | Complete |
+| E4 | Observation strictly raises the probability of a sign system that distinguishes the objects: `1/2 → 1/(1+4ε(1-ε))`, `4/7` at `ε = 1/4` | this project | `0 < ε < 1`, `ε ≠ 1/2` | `SymbolEmergence.Minimal.probDistinct_prior`, `SymbolEmergence.Minimal.probDistinct_single`, `SymbolEmergence.Minimal.probDistinct_single_quarter`, `SymbolEmergence.Minimal.prior_lt_single` | E1 | std | 2 objects, 2 signs, 2 categories; the agents perceive the objects in different categories | Complete |
+| E5 | Two agents together do strictly better than one: `1/(1+(4ε(1-ε))²)`, `16/25` at `ε = 1/4` | this project | `0 < ε < 1`, `ε ≠ 1/2` | `SymbolEmergence.Minimal.probDistinct_joint`, `SymbolEmergence.Minimal.probDistinct_joint_quarter`, `SymbolEmergence.Minimal.single_lt_joint` | E1 | std | as E4 | Complete |
+| E6 | The naming game converges to that collective posterior | this project, using D4 | `0 < ε < 1` | `SymbolEmergence.Minimal.mhng_tendsto_jointPosterior` | D4 | std | the utterance is a whole sign system; see `docs/limitations.md` | Complete |
+| E7 | Determining names differs from acquiring the structure of a shared sign system: no sign system moved by a symmetry has posterior above `1/2`, while "the objects have different signs" can have posterior `1` | this project | symmetry as in E3 | `SymbolEmergence.posterior_le_half_of_perm_ne`, `SymbolEmergence.Minimal.jointPosterior_le_half`, `SymbolEmergence.Minimal.structure_certain_names_undetermined` | E3 | std | | Complete |
+| E8 | If perception is pure noise nothing is learned | this project | `ε = 1/2` | `SymbolEmergence.Minimal.no_gain_at_half` | | std | boundary of E4, E5 | Complete |
+| E9 | Joint posterior of signs and meanings; posterior prediction of the other agent's perception through the shared sign | this project | | | | | the joint posterior is defined (`fullPosterior`) and its marginal proved (E1); the posterior predictive is not formalized | Partial |
+
+## Non-vacuity
+
+| ID | Claim | Lean theorem | Status |
+|---|---|---|---|
+| X1 | The convergence theorem applies to a concrete kernel that is irreducible and aperiodic but not strictly positive | `SymbolEmergence.Examples.lazyFlip_tendsto` | Complete |
+| X2 | The hypotheses of M5 (MH), D4 and E6 hold for concrete models | examples in `LeanSymbolEmergence/Examples/Chain.lean` | Complete |
+| X3 | The definitions compute the stated numbers over `ℚ` | `#guard` checks in `LeanSymbolEmergence/Examples/Rational.lean` | Complete (computation, not proof) |
+
+## Phase 2
+
+| ID | Topic | Status |
+|---|---|---|
+| P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (includes N8) | Not Started |
+| P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples | Not Started |
+| P7 | Communication graphs | Not Started |
+| P8 | Shared information and data provenance (double counting, synthetic data) | Not Started |
+| P9 | Temporal Bayesian world models (filtering, fusion) | Not Started |
+| P10 | Spatially explicit world models | Not Started |
+| P11 | Limits, impossibility results and counterexamples (M8, E7, E8 are first entries) | Partial |
+
+Phase 2 rows will be split into individual claims when work on them starts.
+
+## Change log
+
+- 2026-11-28: ledger created with items F1–F6, M1–M8, D1–D7, N1–N10, E1–E9, X1–X3 and
+  the Phase 2 placeholders. N9 and N10 were added after reading [MHNG] Algorithm 2: the
+  paper's proof treats the sign as a single variable, the algorithm keeps one copy per
+  agent.
