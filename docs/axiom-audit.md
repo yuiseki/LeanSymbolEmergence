@@ -29,15 +29,18 @@
    ledger by asking Lean. It records what Lean reports; it cannot make a non-standard
    axiom pass step 2.
 
-## Result (2026-11-28, Lean 4.34.0, Mathlib v4.34.0)
+## Result (2026-11-29, Lean 4.34.0, Mathlib v4.34.0)
 
-128 theorems audited. 127 depend on `[propext, Classical.choice, Quot.sound]`, and
-`SymbolEmergence.Minimal.prior_perm` depends on `[propext, Quot.sound]`. No other axiom
-appears.
+336 theorems audited. 332 depend on `[propext, Classical.choice, Quot.sound]`, and
+4 on `[propext, Quot.sound]` only (`Examples.Networks.relay_respects`, `Datum.naiveLik_bundle_derived`, `mhAcceptEscape_of_ne`, `Minimal.prior_perm`).
+No other axiom appears. The current list is `LeanSymbolEmergence/Axioms.lean`;
+`make verify` prints the count.
 
-Some finite counterexamples over `ℚ` are proved by `decide +kernel`: the proposition is
-decided by evaluating its `Decidable` instance in the Lean kernel. This is ordinary
-kernel reduction and adds no axiom, unlike `native_decide`, which is forbidden here.
+Finite facts over `ℚ` (counterexamples, exact posterior values, stationarity of a given
+vector) are proved by `decide +kernel`: the proposition is decided by evaluating its
+`Decidable` instance in the Lean kernel. This is ordinary kernel reduction and adds no
+axiom, unlike `native_decide`, which is forbidden here. The largest such evaluation sums
+over the 256 fields of the space–time model in `Examples/WorldModel.lean`.
 
 ## What the audit does not show
 

@@ -159,3 +159,41 @@ with dictionaries.
 `bayesPredictor p z = normalize (p · z)`; `expectedBrier p q`; `coarsen g p` forgets
 information. `signalJoint` is the joint weight of `A`'s percept and of (`B`'s percept,
 the sign `A` utters).
+
+## Communication graphs (`Distributed/CommGraph.lean`, `Spatial/Network.lean`)
+
+`G : SimpleGraph Ag` is who can talk to whom. `floodCount G p j` counts the copies of a
+proposal from `p` that reach `j`. `multiAccept g m` is the acceptance probability when
+judge `j` evaluates `m j` times; `dedupAccept g m` when it evaluates once if `m j > 0`.
+`RTree Ag` is a rooted tree of agents (`leaf`, `graft`); `RTree.agg` multiplies the
+decisions up the tree, `RTree.aggDedup` merges them by agent identifier.
+`Spatial.networkUpdate` is a region update whose judgments are collected by a tree.
+
+## Evidence and provenance (`Bayesian/Evidence.lean`)
+
+`evLik lik s w = ∏ e ∈ s, lik e w` and `evPosterior prior lik s` for a set `s` of
+evidence identifiers; `obsJoint` is the generative model that makes sets of identifiers
+sufficient. `fuseAll` is repeated union. `Datum` is a derivation tree with `support`
+(primitive sources), `count` (occurrences), `naiveLik` and `awareLik`.
+
+## Trajectories (`Temporal/Trajectory.lean`, `Temporal/SpatialDynamics.lean`)
+
+A `Step` is a transition kernel and a likelihood. `pathWeight x ss ys` is the weight of
+visiting the states `ys` after `x` along the steps `ss`; `sumPaths n f` sums over all
+state sequences of length `n`. `fwd` and `bwd` are the forward and backward variables,
+`filterS` the sequential filter, `smoothed` the smoothed law at a split of the history.
+For fields, `siteKernel t` moves each cell independently and `IsProductField` says that
+a law is a product over cells.
+
+## Hard constraints (`Markov/Support.lean`)
+
+`IsInvariantSet P S` (the chain cannot leave `S`), `SupportedOn μ S`. `mhAccept` keeps
+its definition; `mhAcceptEscape` is the variant that accepts every move whose forward
+flow is zero.
+
+## Approximation (`Markov/Perturbation.lean`, `Distributed/Recursive.lean`)
+
+The distance between two kernels is given row by row, as a hypothesis
+`∀ x, tvDist (P x) (Q x) ≤ η`. `nestedLaw target a ν₀ T k` is the output law of level
+`k` of a nested sampler with `T` inner steps; `recursiveLaw` is its instance for the
+naming game, and `judgments T d` counts listener decisions.
