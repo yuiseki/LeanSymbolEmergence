@@ -62,8 +62,9 @@ under which this fails.
 - Provenance (done for conditionally independent primitive observations): evidence
   identifiers, fusion by union, derived and synthetic data. Open: dependent
   observations, lossy summaries.
-- Time (next): trajectories, forward–backward smoothing, prediction, loss of spatial
-  factorization under dynamics.
+- Time (done): trajectories, forward–backward smoothing, prediction, time-dependent
+  models, preservation and loss of spatial factorization. Open: decentralized inference
+  over space–time.
 - Hard constraints (next): supports, restricted chains, disconnection under local
   updates and its repair by block updates.
 - Approximate kernels (next): perturbation bounds, applied to the recursive naming game

@@ -27,6 +27,9 @@ import LeanSymbolEmergence.Bayesian.Evidence
 import LeanSymbolEmergence.Counterexamples.Provenance
 import LeanSymbolEmergence.Counterexamples.DoubleCounting
 import LeanSymbolEmergence.Temporal.Filter
+import LeanSymbolEmergence.Temporal.Trajectory
+import LeanSymbolEmergence.Temporal.SpatialDynamics
+import LeanSymbolEmergence.Counterexamples.Factorization
 import LeanSymbolEmergence.Spatial.FactorGraph
 import LeanSymbolEmergence.Spatial.Field
 import LeanSymbolEmergence.Spatial.Marginal

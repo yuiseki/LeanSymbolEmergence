@@ -92,10 +92,14 @@ pool their data, and their naming game converges to that posterior.
 
 ## Time and space
 
-- The temporal module covers one hidden Markov chain with a fixed kernel. The filter is
-  proved equal to the normalized forward recursion; the identification of the forward
-  recursion with a sum over whole trajectories is proved for one step only. Smoothing
-  and prediction of future observations are not formalized.
+- The temporal modules cover finite hidden Markov models, with kernels and observation
+  models that may change from step to step. Filtering, smoothing and prediction are
+  exact and centralized: one agent holds the whole belief over states. Only one
+  observation update is carried out by the decentralized protocol (ledger T4).
+- With a field as the state, the belief is a function on all fields. It stays a product
+  over cells only when both the dynamics and the observations act cell by cell; the
+  counterexamples show that this cannot be assumed. No approximation that forces a
+  factorized form (mean field, assumed-density filtering) is analysed.
 - The spatial module is a finite set of cells without metric structure. In
   `Spatial/Field.lean` the unit of communication is a whole field. In
   `Spatial/FactorGraph.lean` it is the state of one region: a local update reads the

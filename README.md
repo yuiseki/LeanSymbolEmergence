@@ -65,10 +65,14 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   idempotent and independent of the order and path of the messages, for any overlap;
   derived and synthetic data add nothing to their known sources, and products with
   different names but a common source are not independent (`Bayesian/Evidence.lean`).
-- Time. For a finite hidden Markov model: Chapman–Kolmogorov, the Bayes filter, its
-  agreement with the normalized forward recursion over the whole history, fusion of
-  simultaneous observations by two agents, and the exchange protocol as an observation
-  update.
+- Time. For a finite hidden Markov model with time-dependent kernels and observation
+  models: Chapman–Kolmogorov, the joint weight of whole trajectories, the Bayes filter
+  as the marginal of the trajectory posterior on the current state, forward–backward
+  smoothing as marginalization of trajectories, normalized predictions of future states
+  and observations, fusion of simultaneous observations by two agents, and the exchange
+  protocol as an observation update. With fields as states, a factorized belief stays
+  factorized under cell-wise dynamics and cell-wise observations, and is destroyed by a
+  coupling dynamics or a relational observation (`Counterexamples/Factorization.lean`).
 - Space, as a separate application module. Fields on a finite set of cells, sensors
   with footprints, non-identifiability of unobserved cells, invariance of the inference
   under relabelling of the cells, and a `2 × 2` grid observed by two agents with exact
@@ -131,8 +135,7 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 - The recursive naming game with finitely many inner iterations, which is an
   approximation; only its idealized exact step is proved.
 - Asynchronous or concurrent updates, message loss and changing communication graphs.
-- Hard constraints (zero likelihoods), smoothing, and error bounds for approximate
-  kernels.
+- Hard constraints (zero likelihoods) and error bounds for approximate kernels.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
 - That agreement between agents implies correctness about the world.
 
@@ -160,6 +163,8 @@ LeanSymbolEmergence/
   Distributed/CommGraph.lean            flooding, spanning-tree rounds, disconnected graphs
   Spatial/Network.lean                  region updates carried out over a network
   Temporal/Filter.lean                  hidden Markov models: prediction, filtering, fusion
+  Temporal/Trajectory.lean              trajectories, forward-backward smoothing, prediction
+  Temporal/SpatialDynamics.lean         fields as states; when factorization survives
   Spatial/Field.lean                    fields, sensors, footprints, relabelling
   Spatial/FactorGraph.lean              local factors, local and decentralized updates
   Spatial/Marginal.lean                 marginals of a region; no coupling, no information
