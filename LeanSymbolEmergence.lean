@@ -6,3 +6,5 @@ import LeanSymbolEmergence.Markov.MetropolisHastings
 import LeanSymbolEmergence.Bayesian.ConditionalIndependence
 import LeanSymbolEmergence.Distributed.TwoAgent
 import LeanSymbolEmergence.NamingGame.MHNG
+import LeanSymbolEmergence.Emergence.Dictionary
+import LeanSymbolEmergence.Emergence.Minimal
