@@ -98,8 +98,12 @@ pool their data, and their naming game converges to that posterior.
 - The convergence statements give no useful rate. The bound behind them is the Doeblin
   bound of a whole sweep, which is exponentially small in the number of cells.
 - A decentralized update is specified as a kernel: who proposes, who judges, with which
-  factors. The message exchange that collects the judgments, and what happens when
-  agents act at the same time or messages are lost, is not modelled.
+  factors. `Distributed/CommGraph.lean` shows two ways of collecting the judgments over
+  a graph that give exactly that kernel (one judgment per proposal under flooding; a
+  spanning tree). Both assume a static graph, reliable links and one round at a time:
+  the state must not change while a round is under way. Concurrent proposals for
+  overlapping regions, lost messages and changing graphs are not modelled. The spanning
+  tree is given, not constructed by the agents.
 - The decentralized kernel has the centralized posterior as stationary law but is not
   the centralized Metropolis–Hastings kernel; it accepts less often, and by a standard
   argument (Peskun ordering, not formalized here) it cannot mix faster.

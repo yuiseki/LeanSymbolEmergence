@@ -56,8 +56,9 @@ under which this fails.
 - Factorized spatial inference (done): factors with scopes, Markov blankets, local Gibbs
   and Metropolis–Hastings, decentralized updates by factor owners, convergence of
   covering sweeps, a coupled grid.
-- Communication graphs (next): graphs as objects; a protocol that evaluates every factor
-  once on graphs with cycles; impossibility on disconnected graphs.
+- Communication graphs (done for static graphs and serialized rounds): flooding and
+  double counting, exact rounds by deduplication or by a spanning tree, impossibility on
+  disconnected graphs. Open: asynchrony, concurrent proposals, failures.
 - Provenance (next): evidence identifiers, deduplicated fusion, derived and synthetic
   observations.
 - Time (next): trajectories, forward–backward smoothing, prediction, loss of spatial

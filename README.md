@@ -89,6 +89,12 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   is evaluated exactly once, the centralized posterior is reversible, and covering
   sweeps converge to it. This kernel is not the centralized Metropolis–Hastings kernel:
   it has the same stationary law and accepts less often (`factorizedAccept_le`).
+- Communication graphs. One update round on a graph of agents: flooding returns a
+  proposal to its sender on any graph with an edge, and judging every copy counts
+  evidence several times; judging once per proposal, or collecting decisions up a
+  spanning tree, is exact whatever cycles the graph has; on a disconnected graph no
+  round can collect all judgments (`Distributed/CommGraph.lean`,
+  `Spatial/Network.lean`).
 - Spatial dependence and information. If no factor links a region to the rest, nothing
   observed elsewhere changes its marginal. On a coupled `2 × 2` grid with three agents,
   the cell nobody observes moves from `1/2` to `937/1586`
@@ -119,8 +125,7 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 - Anything about continuous representations, neural networks, or approximate inference.
 - The recursive naming game with finitely many inner iterations, which is an
   approximation; only its idealized exact step is proved.
-- How the agents of a decentralized update reach each other: communication graphs,
-  asynchrony and failures are not modelled yet.
+- Asynchronous or concurrent updates, message loss and changing communication graphs.
 - Hard constraints (zero likelihoods), smoothing, and error bounds for approximate
   kernels.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
@@ -146,6 +151,8 @@ LeanSymbolEmergence/
   Markov/ProposeAccept.lean             propose-accept kernels, factorized acceptance
   Bayesian/Predictive.lean              posterior predictive, Brier score
   Distributed/MultiAgent.lean           N agents: group speakers, unanimous listeners
+  Distributed/CommGraph.lean            flooding, spanning-tree rounds, disconnected graphs
+  Spatial/Network.lean                  region updates carried out over a network
   Temporal/Filter.lean                  hidden Markov models: prediction, filtering, fusion
   Spatial/Field.lean                    fields, sensors, footprints, relabelling
   Spatial/FactorGraph.lean              local factors, local and decentralized updates

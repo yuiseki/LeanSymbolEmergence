@@ -100,8 +100,8 @@ Conventions used in the table:
 
 ## Priority 7: communication structure
 
-Communication graphs are not yet a formal object here. The results below are stated for
-groups of agents and are the facts a treatment of graphs has to respect.
+H1–H4 are stated for groups of agents. H5–H8 treat the communication graph as an object
+(`Distributed/CommGraph.lean`, `Spatial/Network.lean`).
 
 | ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -109,7 +109,11 @@ groups of agents and are the facts a treatment of graphs has to respect.
 | H2 | When a sign carrying an agent's evidence is judged again by that agent (a cycle), the stationary law squares that agent's likelihood | this project | likelihoods ≥ 0 for detailed balance; > 0 for stationarity | `SymbolEmergence.groupExchange_isReversible_overlap`, `SymbolEmergence.groupExchange_isStationary_overlap` | S1 | std | | Complete |
 | H3 | Communication around a cycle gives the collective posterior | (false) | | `SymbolEmergence.Counterexamples.cycle_double_counts` | H2 | std | three identical agents: `16/17` against the posterior `8/9` | Counterexample |
 | H4 | Connectivity of the communication graph is sufficient for pairwise naming games to reach the collective posterior | (false) | | (R3: `pairwise_ne_threeAgent_posterior`, on the complete graph on three agents) | R3 | std | in the pairwise game a speaker's utterance does not depend on its current sign, so evidence does not propagate beyond one hop | Counterexample |
-| H5 | Graphs as formal objects (complete, chain, tree, ring, star, disconnected, dynamic); schedules; a protocol that is exact on graphs with cycles; error of local communication | | | | | | open | Not Started |
+| H5 | Communication graphs as formal objects (`SimpleGraph` on the agents), kept apart from the factor graph and from the adjacency of cells. A proposal flooded from `p` reaches exactly the agents connected to `p`, and comes back to `p` as soon as `p` has a neighbour; judging every received copy makes the weight of judge `j` enter `m j` times | standard (rumour propagation, data incest in distributed fusion) | weights ≥ 0, proposal reversible for `u` | `SymbolEmergence.floodCount_pos_iff`, `SymbolEmergence.two_le_floodCount_self`, `SymbolEmergence.multiMH_isReversible` | M10, H2 | std | static graph, reliable links, one round at a time; flooding in which every reached agent forwards to all neighbours | Complete |
+| H6 | Exact rounds on graphs with cycles. (a) Flooding with one judgment per agent and proposal: on a connected graph the acceptance is the abstract unanimous one. (b) Convergecast on a spanning tree: the report at the root is the product of all decisions, each once. (c) With identifiers in the reports, any structure reaching every agent gives the same result, however often it visits an agent; without identifiers an agent visited `k` times counts `k` times | standard distributed-computing constructions; exactness as a sampler from M10 | (a) connected; (b) the tree has no repeated agent and contains all; (c) the structure contains all agents | `SymbolEmergence.dedupAccept_eq_of_pos`, `SymbolEmergence.dedupMH_isReversible`, `SymbolEmergence.flood_dedup_isReversible`, `SymbolEmergence.RTree.agg_eq`, `SymbolEmergence.RTree.agg_spanning`, `SymbolEmergence.treeRound_isReversible`, `SymbolEmergence.RTree.aggDedup_covering`, `SymbolEmergence.RTree.aggDedup_of_participants`, `SymbolEmergence.treeRoundDedup_isReversible`, `SymbolEmergence.treeRound_isReversible_count`, `SymbolEmergence.Examples.Networks.ringTree_respects`, `SymbolEmergence.Examples.Networks.ring_tree_exact`, `SymbolEmergence.Examples.Networks.ring_flood_returns`, `SymbolEmergence.Examples.Networks.starTree_respects`, `SymbolEmergence.Examples.Networks.star_tree_exact`, `SymbolEmergence.Examples.Networks.triangleWalk_respects`, `SymbolEmergence.Examples.Networks.triangle_walk_counts_twice` | M10, H5 | std | the spanning tree is given; that a connected graph has one is in Mathlib and is not connected to `RTree` here. Examples: ring of four, complete graph on three | Complete |
+| H7 | On a disconnected graph a round cannot collect every judgment: a tree of links rooted at `p` contains only agents reachable from `p`. With no link between two agents, the joint posterior still depends on the unreachable agent's observation, so no protocol can make the first agent's sign follow it | this project (elementary) | none | `SymbolEmergence.RTree.reachable_of_mem_nodes`, `SymbolEmergence.RTree.not_spanning_of_not_reachable`, `SymbolEmergence.Examples.Networks.no_link_no_tree`, `SymbolEmergence.Examples.Networks.posterior_depends_on_unreachable` | H6 | std | the impossibility is shown on one two-agent example, as a dependence of the target on unreachable data | Complete |
+| H8 | A decentralized region update of a factorized model carried out over a network: it is enough that the tree reaches the owners of the factors touching the region; the result is the kernel of U11. Example: the three agents of U13 on a path `A — C — B` | this project, from H6 and U11 | factors ≥ 0, symmetric proposal | `SymbolEmergence.Spatial.aggDedup_region`, `SymbolEmergence.Spatial.networkUpdate_eq_decentralized`, `SymbolEmergence.Spatial.networkUpdate_isReversible`, `SymbolEmergence.Examples.Networks.relay_respects`, `SymbolEmergence.Examples.Networks.grid_network_update` | H6, U11 | std | the factor graph says who must be asked, the communication graph whether they can be reached | Complete |
+| H9 | Asynchronous rounds, concurrent proposals for overlapping regions, message loss, changing graphs; construction of the spanning tree by the agents | | | | | | open | Not Started |
 
 ## Priority 8: shared information and data provenance
 
@@ -194,7 +198,7 @@ Counterexamples proved under other priorities: M8 (composition and reversibility
 |---|---|---|
 | P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (see G1–G4, N8–N10) | Partial |
 | P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples (see R1–R5) | Partial |
-| P7 | Communication structure (see H1–H5) | Partial |
+| P7 | Communication structure (see H1–H9) | Partial |
 | P8 | Shared information and data provenance (double counting, synthetic data; see S1–S7) | Partial |
 | P9 | Temporal Bayesian world models (filtering, fusion; see T1–T6) | Partial |
 | P10 | Spatially explicit world models (see U1–U13) | Partial |
@@ -231,3 +235,6 @@ Phase 2 rows will be split into individual claims when work on them starts.
   resampling of the dictionaries. U6 now only names the metric structure; the local
   messages it used to mention are U7–U13. N9 gained four theorems that locate the cause
   of the two-copy failure in the learning step; its status is unchanged.
+- 2026-11-29: H5 ("graphs as formal objects ... open") split into H5–H9. H5–H8 are
+  proved for a static graph, reliable links and one round at a time; H9 collects what
+  is left (asynchrony, concurrency, failures, dynamic graphs).
