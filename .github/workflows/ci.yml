@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Builds the library, the examples and the axiom audit (`lake build`), using the
+      # Mathlib build cache.
+      - uses: leanprover/lean-action@v1
+      # No sorry / admit / axiom / native_decide in the sources; the ledger and the
+      # axiom audit list the same theorems; only the three standard axioms are used.
+      - name: Ledger and axiom audit
+        run: python3 scripts/check_ledger.py

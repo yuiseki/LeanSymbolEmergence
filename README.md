@@ -1,0 +1,131 @@
+# LeanSymbolEmergence
+
+Machine-checked mathematics of symbol emergence as decentralized Bayesian inference, in
+Lean 4 with Mathlib.
+
+The question behind the project: when several agents have incomplete observations and
+different internal representations, under what conditions can they form and update a
+shared representation of the world by communication alone, and where are the
+mathematical limits?
+
+The first result formalized is the Metropolis–Hastings naming game (MHNG) of Taniguchi
+et al.: a speaker utters a sign sampled from its own posterior, and a listener accepts
+or rejects it using only its own likelihood. This protocol has exactly the transition
+kernel of a centralized Metropolis–Hastings sampler for the posterior given both agents'
+data, so the agents jointly sample from a posterior that neither can compute alone.
+
+## What is proved
+
+Everything below is checked by the Lean kernel, with no `sorry` and no axioms beyond
+Lean's standard three. Statements hold for finite state spaces; algebraic statements
+hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
+
+- Bayesian foundations. Normalization, positivity of the evidence, the posterior,
+  factorization of the posterior under conditional independence, equivalence of
+  sequential and batch updating, and invariance under the order of observations.
+- Metropolis–Hastings. The acceptance probability is a probability, the kernel is
+  stochastic, it satisfies detailed balance (assuming only non-negativity), detailed
+  balance gives stationarity, and a finite chain converges in total variation to its
+  stationary distribution if it is strictly positive, primitive, or irreducible and
+  aperiodic. The convergence proof is a direct Doeblin minorization argument with the
+  bound `(1 - δ)^n`.
+- Decentralized inference between two agents. The listener's local acceptance
+  probability equals the centralized MH acceptance probability
+  (`mhAccept_eq_listenerOf`), the two kernels are equal (`exchangeKernel_eq_mhKernel`),
+  the centralized posterior is stationary, the same holds with the roles exchanged, and
+  for the alternation and any mixture of the two directions; all of these converge.
+  Speaker and listener are separate interfaces whose types admit only local information
+  and the communicated sign.
+- The naming game. The communication step of MHNG, with the correspondence to the paper
+  documented in `LeanSymbolEmergence/NamingGame/MHNG.lean`.
+- A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
+  two internal categories each and unknown local dictionaries from signs to categories,
+  with uniform priors, so that no sign has a meaning in advance. With perception noise
+  `1/4`, the probability that the shared sign system distinguishes the two objects is
+
+  | | probability |
+  |---|---|
+  | prior | 1/2 |
+  | posterior, one agent | 4/7 |
+  | posterior, both agents | 16/25 |
+
+  In general it is `1/(1 + 4ε(1-ε))` and `1/(1 + (4ε(1-ε))²)` for noise `ε`. The naming
+  game converges to the two-agent posterior. The posterior is invariant under
+  permutations of the signs, so which sign names which object is never determined: every
+  individual sign system keeps posterior probability at most `1/2`, even when the
+  structure is known with certainty.
+
+## What is not proved
+
+- The agents' learning and perception steps, and hence Theorem 1 of the MHNG paper for
+  the whole game. Only the communication step is formalized.
+- Anything about continuous representations, neural networks, or approximate inference.
+- The recursive naming game for more than two agents.
+- Emergence of the vocabulary, discovery of objects, compositionality, natural language.
+- That agreement between agents implies correctness about the world.
+
+`docs/limitations.md` has the full list, and `docs/theorem-coverage.md` records the
+status of every claim, including those not started.
+
+## Layout
+
+```
+LeanSymbolEmergence/
+  Foundations/Normalize.lean            IsPMF, mass, normalize
+  Bayesian/Posterior.lean               evidence, posterior, sequential = batch
+  Bayesian/ConditionalIndependence.lean CondIndep, factorization of the posterior
+  Markov/Basic.lean                     IsStationary, IsReversible
+  Markov/Convergence.lean               tvDist, Doeblin contraction, convergence
+  Markov/Aperiodic.lean                 irreducible + aperiodic implies primitive
+  Markov/MetropolisHastings.lean        mhAccept, mhKernel
+  Distributed/TwoAgent.lean             Speaker, Listener, exchangeKernel
+  NamingGame/MHNG.lean                  the MHNG communication step
+  Emergence/Dictionary.lean             sign systems with unknown local dictionaries
+  Emergence/Minimal.lean                the 2 x 2 x 2 example
+  Counterexamples/                      claims that fail
+  Examples/                             non-vacuity and exact rational computation
+  Axioms.lean                           axiom audit (generated)
+docs/
+  mathematical-foundations.md           reading guide to the definitions
+  literature-review.md                  what the papers state and prove
+  theorem-coverage.md                   ledger of claims and their status
+  axiom-audit.md                        audit policy and result
+  limitations.md                        what is not covered
+```
+
+## Build and verify
+
+Requires [elan](https://github.com/leanprover/elan). The toolchain (Lean 4.34.0) and
+Mathlib (v4.34.0) are pinned.
+
+```
+lake exe cache get   # download the Mathlib build cache
+make build           # lake build: library, examples, axiom audit
+make verify          # build, then source, ledger and axiom checks
+```
+
+`make verify` fails if any source contains `sorry`, `admit`, an `axiom` or
+`native_decide`, if any audited theorem depends on an axiom other than `propext`,
+`Classical.choice`, `Quot.sound`, or if the coverage ledger and the audit disagree.
+
+## References
+
+- T. Taniguchi, Y. Yoshida, Y. Matsui, N. Le Hoang, A. Taniguchi, Y. Hagiwara.
+  Emergent communication through Metropolis–Hastings naming game with deep generative
+  models. Advanced Robotics 37(19), 2023. arXiv:2205.12392.
+- J. Inukai, T. Taniguchi, A. Taniguchi, Y. Hagiwara. Recursive Metropolis–Hastings
+  naming game: symbol emergence in a multi-agent system based on probabilistic
+  generative models. Frontiers in Artificial Intelligence 6, 2023.
+- T. Taniguchi. Collective predictive coding hypothesis: symbol emergence as
+  decentralized Bayesian inference. Frontiers in Robotics and AI 11, 2024.
+- T. Taniguchi, S. Takagi, J. Otsuka, Y. Hayashi, H. T. Hamada. Collective predictive
+  coding as model of science. Royal Society Open Science 12(6), 2025.
+- K. Nomura, T. Aoki, T. Taniguchi, T. Horii. Decentralized collective world model for
+  emergent communication and coordination. arXiv:2504.03353, 2025.
+
+This project is independent of the authors of these papers. Statements proved here that
+go beyond what a paper states are marked as such in `docs/literature-review.md`.
+
+## Licence
+
+Apache-2.0. See `LICENSE`.
