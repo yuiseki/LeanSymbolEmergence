@@ -94,6 +94,19 @@ Conventions used in the table:
 | R4 | The recursive naming game with finitely many inner iterations `T`: its kernel, and a bound on the distance of its stationary law from the `N`-agent posterior | [RMHNG] calls it an approximation; no bound is given | | | R1 | | | Not Started |
 | R5 | [RMHNG] Theorems 1 and 2 as stated: convergence "to a MCMC sampler" as `T → ∞` | [RMHNG] | | | R4 | | needs a precise statement first; the paper's notion is informal | Not Started |
 
+## Priority 7: communication structure
+
+Communication graphs are not yet a formal object here. The results below are stated for
+groups of agents and are the facts a treatment of graphs has to respect.
+
+| ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
+|---|---|---|---|---|---|---|---|---|
+| H1 | Along a path without repetition (a chain or a branch of a tree), passing an exact sample of the accumulated group posterior to a new agent gives the posterior of the enlarged group | R1 | as R1 | (R1: `groupExchange_isStationary` with `t = {j}`, `j ∉ s`) | R1 | std | idealized exact sampling at each hop | Complete |
+| H2 | When a sign carrying an agent's evidence is judged again by that agent (a cycle), the stationary law squares that agent's likelihood | this project | likelihoods ≥ 0 for detailed balance; > 0 for stationarity | `SymbolEmergence.groupExchange_isReversible_overlap`, `SymbolEmergence.groupExchange_isStationary_overlap` | S1 | std | | Complete |
+| H3 | Communication around a cycle gives the collective posterior | (false) | | `SymbolEmergence.Counterexamples.cycle_double_counts` | H2 | std | three identical agents: `16/17` against the posterior `8/9` | Counterexample |
+| H4 | Connectivity of the communication graph is sufficient for pairwise naming games to reach the collective posterior | (false) | | (R3: `pairwise_ne_threeAgent_posterior`, on the complete graph on three agents) | R3 | std | in the pairwise game a speaker's utterance does not depend on its current sign, so evidence does not propagate beyond one hop | Counterexample |
+| H5 | Graphs as formal objects (complete, chain, tree, ring, star, disconnected, dynamic); schedules; a protocol that is exact on graphs with cycles; error of local communication | | | | | | open | Not Started |
+
 ## Priority 8: shared information and data provenance
 
 | ID | Claim | Reference | Assumptions | Lean theorem | Depends on | Axioms | Scope and known limits | Status |
@@ -169,7 +182,7 @@ Counterexamples proved under other priorities: M8 (composition and reversibility
 |---|---|---|
 | P5 | Joint inference of signs, representations, dictionaries and parameters; Gibbs and Metropolis-within-Gibbs (see G1–G3, N8, N9) | Partial |
 | P6 | Recursive MHNG for `N` agents: exact idealized version, finite-`T` approximation, counterexamples (see R1–R5) | Partial |
-| P7 | Communication graphs | Not Started |
+| P7 | Communication structure (see H1–H5) | Partial |
 | P8 | Shared information and data provenance (double counting, synthetic data; see S1–S7) | Partial |
 | P9 | Temporal Bayesian world models (filtering, fusion; see T1–T6) | Partial |
 | P10 | Spatially explicit world models (see U1–U6) | Partial |
@@ -196,3 +209,6 @@ Phase 2 rows will be split into individual claims when work on them starts.
   marked Partial, not Complete: the filter is proved equal to the normalized forward
   recursion, but the forward recursion is identified with the sum over trajectories for
   one step only.
+- 2026-11-28: added the Priority 7 table (H1–H5). H1 and H4 are consequences of R1 and
+  R3 and name those theorems; H2 and H3 are new. Graphs themselves are not formalized
+  (H5).

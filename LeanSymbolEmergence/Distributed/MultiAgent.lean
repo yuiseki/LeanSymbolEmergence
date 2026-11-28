@@ -32,6 +32,11 @@ whose normalization is the posterior a central observer with the data of all age
   Only non-negativity is needed for detailed balance.
 * `tendsto_tvDist_groupExchange`: with positive prior and likelihoods it converges to
   that posterior.
+* `groupExchange_isReversible_overlap`, `groupExchange_isStationary_overlap`: if the two
+  groups overlap, the exchange is still reversible, but for the weight in which the
+  shared agents' likelihoods are squared.  A sign that carries an agent's evidence and
+  is then judged again by the same agent, as on a cycle of a communication graph, has
+  that evidence counted twice.
 
 Two special cases:
 
@@ -146,6 +151,22 @@ private lemma flow_aux (p p' S S' T T' Z A A' m : K) (h : T * A = m) (h' : T' * 
     _ = p' * S' * (p * S) / Z * (T' * A') := by rw [h, h']; ring
     _ = _ := by ring
 
+/-- **Detailed balance when the groups may overlap.**  Whatever the speaking group `s`
+and the listening group `t`, the exchange is reversible for the weight in which every
+agent's likelihood enters once for each role it plays: an agent in both groups is
+counted twice. -/
+theorem groupExchange_isReversible_overlap (hl : ∀ i w, 0 ≤ lik i w) :
+    IsReversible (fun w => prior w * (groupLik lik s w * groupLik lik t w))
+      (groupExchange prior lik s t) := by
+  refine exchangeKernel_isReversible_of_flow fun w w' => ?_
+  have hw := groupLik_mul_accept (t := t) hl w w'
+  have hw' := groupLik_mul_accept (t := t) hl w' w
+  have hsymm : ∏ j ∈ t, min (lik j w') (lik j w) = ∏ j ∈ t, min (lik j w) (lik j w') :=
+    prod_congr rfl fun j _ => min_comm _ _
+  exact flow_aux (prior w) (prior w') (groupLik lik s w) (groupLik lik s w')
+    (groupLik lik t w) (groupLik lik t w') (evidence prior (groupLik lik s)) _ _ _ hw
+    (hw'.trans hsymm)
+
 /-- **Detailed balance for a speaking group and unanimous listeners.**  If the speaking
 group `s` utters from its exact group posterior and the disjoint group `t` accepts
 unanimously, the posterior weight of `s ∪ t` is reversible.  Only non-negativity of the
@@ -153,18 +174,11 @@ likelihoods is used. -/
 theorem groupExchange_isReversible [DecidableEq ι] (hl : ∀ i w, 0 ≤ lik i w)
     (hst : Disjoint s t) :
     IsReversible (groupWeight prior lik (s ∪ t)) (groupExchange prior lik s t) := by
-  refine exchangeKernel_isReversible_of_flow fun w w' => ?_
-  have hw := groupLik_mul_accept (t := t) hl w w'
-  have hw' := groupLik_mul_accept (t := t) hl w' w
-  have hsymm : ∏ j ∈ t, min (lik j w') (lik j w) = ∏ j ∈ t, min (lik j w) (lik j w') :=
-    prod_congr rfl fun j _ => min_comm _ _
-  have e : ∀ v, groupWeight prior lik (s ∪ t) v =
-      prior v * (groupLik lik s v * groupLik lik t v) := fun v => by
-    simp only [groupWeight, groupLik, prod_union hst]
-  rw [e w, e w']
-  exact flow_aux (prior w) (prior w') (groupLik lik s w) (groupLik lik s w')
-    (groupLik lik t w) (groupLik lik t w') (evidence prior (groupLik lik s)) _ _ _ hw
-    (hw'.trans hsymm)
+  have e : groupWeight prior lik (s ∪ t) =
+      fun w => prior w * (groupLik lik s w * groupLik lik t w) := by
+    funext v; simp only [groupWeight, groupLik, prod_union hst]
+  rw [e]
+  exact groupExchange_isReversible_overlap hl
 
 section Positive
 
@@ -216,6 +230,17 @@ theorem groupExchange_pos [Nonempty W] (s t : Finset ι) (w w' : W) :
       mul_nonneg ((speakerOf_isPMF hp (groupLik_pos hp hl s)).1 v)
         (sub_nonneg.2 (unanimous_accept_le_one hl t w v))
   · exact le_rfl
+
+/-- **Evidence that returns is counted twice.**  If the listening group overlaps the
+speaking group, as happens when a sign travels around a cycle of the communication graph
+back to an agent whose evidence it already contains, the stationary distribution is the
+posterior in which the shared agents' likelihoods are squared, not the posterior of
+`s ∪ t`. -/
+theorem groupExchange_isStationary_overlap [Nonempty W] (s t : Finset ι) :
+    IsStationary (normalize fun w => prior w * (groupLik lik s w * groupLik lik t w))
+      (groupExchange prior lik s t) :=
+  ((groupExchange_isReversible_overlap fun i w => (hl i w).le).isStationary
+    (groupExchange_mem_rowStochastic hp hl s t)).normalize
 
 lemma groupWeight_pos (s : Finset ι) (w : W) : 0 < groupWeight prior lik s w :=
   mul_pos (hp w) (groupLik_pos hp hl s w)

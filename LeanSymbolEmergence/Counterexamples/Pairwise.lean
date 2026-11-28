@@ -82,4 +82,25 @@ theorem unanimous_isStationary_threeAgent :
   groupExchange_isStationary (fun _ => by norm_num [boolPrior])
     (fun _ w => by unfold threeLik; split_ifs <;> norm_num) (by decide)
 
+/-! ### A cycle: evidence that comes back -/
+
+/-- The weight that is stationary when a sign sampled from the posterior of all three
+agents is judged once more by agent `0`: agent `0` is counted twice. -/
+def cycleWeight : Bool → ℚ := fun w =>
+  boolPrior w * (groupLik threeLik Finset.univ w * groupLik threeLik {0} w)
+
+/-- **Double counting on a cycle.**  If the three agents' joint sample is passed back to
+agent `0` for acceptance, the stationary law gives sign `false` probability `16/17`, more
+confident than the posterior `8/9` given the three agents' data. -/
+theorem cycle_double_counts :
+    IsStationary (normalize cycleWeight) (groupExchange boolPrior threeLik Finset.univ {0}) ∧
+      normalize cycleWeight false = 16 / 17 ∧
+      normalize cycleWeight false ≠
+        normalize (groupWeight boolPrior threeLik Finset.univ) false := by
+  refine ⟨groupExchange_isStationary_overlap (fun _ => by norm_num [boolPrior])
+    (fun _ w => by unfold threeLik; split_ifs <;> norm_num) _ _, by decide +kernel, ?_⟩
+  rw [threeAgent_posterior]
+  have h : normalize cycleWeight false = 16 / 17 := by decide +kernel
+  rw [h]; norm_num
+
 end SymbolEmergence.Counterexamples

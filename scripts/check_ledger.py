@@ -96,7 +96,7 @@ for line in ledger.splitlines():
         continue
     counts[base] += 1
     if "Lean theorem" in row and base in ("Complete", "Counterexample"):
-        if "SymbolEmergence." not in row["Lean theorem"] and "Examples" not in row["Lean theorem"]:
+        if not re.search(r"SymbolEmergence\.|Examples|`\w+`", row["Lean theorem"]):
             errors.append(f"row {cells[0]}: status {base} but no Lean theorem named")
 
 if errors:

@@ -53,7 +53,9 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   chain (`groupExchange_isReversible`, `tendsto_tvDist_groupExchange`). This covers the
   idealized inductive step of the recursive naming game, and gives an exact `N`-agent
   protocol with one speaker and no recursion. Repeating two-agent exchanges does not
-  reach the `N`-agent posterior (`Counterexamples/Pairwise.lean`).
+  reach the `N`-agent posterior, and a sign that returns around a cycle to an agent
+  whose evidence it already carries has that evidence counted twice
+  (`Counterexamples/Pairwise.lean`).
 - Evidence that is not independent. Counting an observation twice is strictly
   overconfident; the product of local posteriors that share evidence counts the shared
   part twice, and dividing by the posterior given the shared part repairs it exactly;

@@ -26,8 +26,10 @@ of work and the intent.
   iterations as an approximation, with an error bound or a counterexample.
 - Priority 7: communication graphs (complete, chain, tree, ring, star, disconnected,
   dynamic): which structures recover the collective posterior, and double counting on
-  cycles. Not started; the pairwise counterexample and the unanimous exchange of
-  Priority 6 are the two ends it has to connect.
+  cycles. Done: exactness along paths without repetition, double counting when
+  evidence returns on a cycle, and insufficiency of connectivity for pairwise games,
+  all stated for groups of agents. Next: graphs as formal objects, schedules, and a
+  protocol that is exact on graphs with cycles.
 - Priority 8: shared information and data provenance. Done: duplicated observations,
   shared evidence and its correction, derived and synthetic data, sequential updating
   under dependence. Next: a calculus of provenance for arbitrary overlap.
