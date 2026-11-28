@@ -65,7 +65,7 @@ def main():
     # Messages look like "'Name' depends on axioms: [a, b]" (possibly wrapped over
     # several lines) or "'Name' does not depend on any axioms".
     found = re.findall(
-        r"^('SymbolEmergence[^']*' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms))",
+        r"^('SymbolEmergence[\w.']*' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms))",
         out, flags=re.M)
     msgs = [" ".join(m.split()) for m in found]
     if len(msgs) != len(names):
