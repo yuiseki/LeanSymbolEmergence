@@ -38,8 +38,15 @@ What the formalization does not cover, and what should not be read into it.
   should be attributed to that theory, not to the paper.
 - If a likelihood vanishes somewhere, the acceptance and kernel equalities still hold
   under the weaker hypotheses stated in `mhAccept_eq_listenerOf` and
-  `exchangeKernel_eq_mhKernel`, but convergence may fail: the chain can be unable to
-  reach or to leave part of the space. No theorem here covers that case.
+  `exchangeKernel_eq_mhKernel`. Convergence then holds on the support, provided the
+  chain starts there and some power of the kernel connects it
+  (`tendsto_tvDist_of_pow_pos_on`); that hypothesis has to be checked for each model
+  and can fail (`Counterexamples/HardConstraints.lean`).
+- In Lean a division by zero is zero. For `mhAccept` this means that a move out of a
+  state of zero target weight is never accepted, so such a state is absorbing
+  (`mhKernel_apply_self_of_target_zero`). The usual convention accepts such moves; it
+  is available as the separate definition `mhAcceptEscape`. The two agree on the
+  support.
 - The prior over signs is common knowledge of both agents.
 
 ## The minimal symbol emergence model
@@ -108,8 +115,10 @@ pool their data, and their naming game converges to that posterior.
   factors, not the number of fields.
 - All cells have the same finite state type.
 - Convergence of local updates is proved for positive factors. A hard constraint (a
-  factor that is zero somewhere) can disconnect the state space for single-cell updates;
-  that case is not covered yet.
+  factor that is zero somewhere) can disconnect the support for single-cell updates;
+  larger blocks can reconnect it. There is no general criterion here for which blocks
+  suffice. If a region's local weight is zero for every configuration given the rest,
+  the local Gibbs update is not a stochastic kernel at that state.
 - The convergence statements give no useful rate. The bound behind them is the Doeblin
   bound of a whole sweep, which is exponentially small in the number of cells.
 - A decentralized update is specified as a kernel: who proposes, who judges, with which

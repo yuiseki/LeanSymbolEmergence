@@ -173,7 +173,11 @@ Counterexamples proved under other priorities: M8 (composition and reversibility
 |---|---|---|---|---|---|---|---|---|
 | V1 | Detailed balance (or stationarity) implies convergence | (false) | | `SymbolEmergence.Counterexamples.one_isReversible`, `SymbolEmergence.Counterexamples.not_tendsto_one` | | std | the kernel that never moves | Counterexample |
 | V2 | Agents that agree, and whose naming game converges, are right about the world | (false) | | `SymbolEmergence.Counterexamples.wrong_model_joint_lt_single`, `SymbolEmergence.Counterexamples.right_model_joint`, `SymbolEmergence.Counterexamples.wrong_model_tendsto` | D4 | std | two agents sharing a wrong sensor model: pooling moves the true state from `1/4` to `1/10`, where the correct model gives `9/10` | Counterexample |
-| V3 | Convergence of the exchange protocol without positivity of the likelihoods | | | | | | open: with zero likelihoods the chain can be reducible; the behaviour also depends on the convention for a zero denominator in the acceptance ratio | Not Started |
+| V3 | Convergence without positivity. The support of the target is invariant under Metropolis–Hastings; a chain that cannot leave a set `S`, with some power of its kernel positive between all pairs of states of `S`, converges from any initial law supported on `S` to the stationary law supported on `S`, with a Doeblin bound | standard (restriction of a chain to a closed class) | kernel stochastic; `S` invariant; `P^N > 0` on `S × S`; initial and stationary laws supported on `S` | `SymbolEmergence.mhKernel_apply_eq_zero_of_target_zero`, `SymbolEmergence.isInvariantSet_support_mhKernel`, `SymbolEmergence.tvDist_vecMul_pow_le_on`, `SymbolEmergence.tendsto_tvDist_of_pos_on`, `SymbolEmergence.tendsto_tvDist_of_pow_pos_on` | M5 | std | "irreducible and aperiodic on the support" enters as positivity of a power on the support; the equivalence is M5(d) applied to the restricted chain and is not restated | Complete |
+| V5 | The chain converges from every initial state when the target has zeros | (false) | | `SymbolEmergence.mhKernel_apply_self_of_target_zero`, `SymbolEmergence.isStationary_single_of_self_one`, `SymbolEmergence.not_tendsto_of_isStationary_ne`, `SymbolEmergence.mh_outside_support_not_tendsto` | V3 | std | general, not one example: with `x / 0 = 0`, a state of zero target weight is absorbing for `mhKernel`. The existing definition is unchanged | Counterexample |
+| V6 | An acceptance rule that leaves states of zero weight: accept whenever the forward flow `π x · Q x y` is zero. It keeps detailed balance, agrees with `mhAccept` elsewhere, and moves out of a zero-weight state as proposed | standard convention | target ≥ 0, proposal ≥ 0 | `SymbolEmergence.mhEscape_isReversible`, `SymbolEmergence.mhAcceptEscape_of_ne`, `SymbolEmergence.proposeAccept_escape_of_target_zero` | M3 | std | a separate definition (`mhAcceptEscape`); convergence from outside the support with it is not proved | Complete |
+| V7 | A posterior with positive normalizing constant has non-empty support; the evidence is zero exactly when every latent value is excluded by the prior or by the data, and then the posterior formula returns the zero function, which is not a distribution | standard | prior, likelihood ≥ 0 | `SymbolEmergence.exists_pos_of_mass_pos`, `SymbolEmergence.evidence_eq_zero_iff`, `SymbolEmergence.posterior_eq_zero_of_evidence_eq_zero`, `SymbolEmergence.not_isPMF_posterior_of_evidence_eq_zero` | F2 | std | zero evidence is the detectable sign of an inconsistent model; nothing is said about how to repair the model | Complete |
+| V8 | Local updates reach the whole support of a constrained model | (false) | | `SymbolEmergence.Counterexamples.equalConstraint_posterior`, `SymbolEmergence.Counterexamples.single_cell_sweep_stuck`, `SymbolEmergence.Counterexamples.single_cell_sweep_not_posterior`, `SymbolEmergence.Counterexamples.single_cell_sweep_posterior_stationary`, `SymbolEmergence.Counterexamples.block_update_exact` | U9, V3 | std | two binary cells constrained to be equal: single-cell Gibbs sweeps keep each constant field forever, so the stationary law is not unique; the block update of both cells samples the posterior in one step from every field. Each single-cell update still has the posterior in detailed balance | Counterexample |
 | V4 | Approximate local inference: distance of the stationary law from the posterior as a function of the local error | | | | | | | Not Started |
 
 ## Priority 4: minimal symbol emergence
@@ -209,7 +213,7 @@ Counterexamples proved under other priorities: M8 (composition and reversibility
 | P8 | Shared information and data provenance (double counting, synthetic data; see S1–S11) | Partial |
 | P9 | Temporal Bayesian world models (filtering, smoothing, prediction; see T1–T9) | Partial |
 | P10 | Spatially explicit world models (see U1–U13) | Partial |
-| P11 | Limits, impossibility results and counterexamples (see V1–V4 and the list above them) | Partial |
+| P11 | Limits, impossibility results and counterexamples (see V1–V8 and the list above them) | Partial |
 
 Phase 2 rows will be split into individual claims when work on them starts.
 
@@ -252,3 +256,7 @@ Phase 2 rows will be split into individual claims when work on them starts.
   equal to the sum over whole trajectories, for any number of steps). T5 changed from
   Not Started to Complete. T6 changed from Not Started to Blocked: the obstacle is that
   the source has no exact statement, which further work here cannot remove. Added T7–T9.
+- 2026-11-29: V3 ("convergence without positivity", open) is now proved in the form
+  that is true: on an invariant support. The unconditional form is false and recorded
+  as V5. Added V6 (escape convention as a separate definition), V7 (zero evidence), V8
+  (a constraint that splits the support for single-cell updates).

@@ -108,6 +108,13 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
   observed elsewhere changes its marginal. On a coupled `2 × 2` grid with three agents,
   the cell nobody observes moves from `1/2` to `937/1586`
   (`Examples/CoupledGrid.lean`).
+- Hard constraints. The support of the target is invariant under Metropolis–Hastings;
+  a chain converges on its support when some power of the kernel connects it; started
+  at a state of zero weight, the library's Metropolis–Hastings chain never moves
+  (division by zero is zero), so convergence from everywhere is false; zero evidence
+  means no posterior exists. A constraint "two cells are equal" splits the support for
+  single-cell updates, and a block update of both cells repairs it
+  (`Markov/Support.lean`, `Counterexamples/HardConstraints.lean`).
 - Limits. Detailed balance without convergence; agents that agree, converge, and are
   wrong because they share a wrong model.
 - A minimal model of symbol emergence. Two objects, two candidate signs, two agents with
@@ -135,7 +142,7 @@ hold over any ordered field (so over `ℝ` and `ℚ`), limits over `ℝ`.
 - The recursive naming game with finitely many inner iterations, which is an
   approximation; only its idealized exact step is proved.
 - Asynchronous or concurrent updates, message loss and changing communication graphs.
-- Hard constraints (zero likelihoods) and error bounds for approximate kernels.
+- Error bounds for approximate kernels.
 - Emergence of the vocabulary, discovery of objects, compositionality, natural language.
 - That agreement between agents implies correctness about the world.
 
@@ -158,6 +165,7 @@ LeanSymbolEmergence/
   Distributed/TwoAgent.lean             Speaker, Listener, exchangeKernel
   Markov/Fiber.lean                     block updates: Gibbs, Metropolis-within-Gibbs
   Markov/ProposeAccept.lean             propose-accept kernels, factorized acceptance
+  Markov/Support.lean                   zero weights: invariant supports, restricted convergence
   Bayesian/Predictive.lean              posterior predictive, Brier score
   Distributed/MultiAgent.lean           N agents: group speakers, unanimous listeners
   Distributed/CommGraph.lean            flooding, spanning-tree rounds, disconnected graphs

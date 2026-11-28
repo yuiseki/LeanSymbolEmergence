@@ -15,6 +15,8 @@ import LeanSymbolEmergence.Markov.Aperiodic
 import LeanSymbolEmergence.Counterexamples.Composition
 import LeanSymbolEmergence.Markov.Fiber
 import LeanSymbolEmergence.Markov.ProposeAccept
+import LeanSymbolEmergence.Markov.Support
+import LeanSymbolEmergence.Counterexamples.HardConstraints
 import LeanSymbolEmergence.NamingGame.FullGame
 import LeanSymbolEmergence.NamingGame.TwoCopy
 import LeanSymbolEmergence.Counterexamples.TwoCopy

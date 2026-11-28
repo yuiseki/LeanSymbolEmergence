@@ -65,8 +65,10 @@ under which this fails.
 - Time (done): trajectories, forward–backward smoothing, prediction, time-dependent
   models, preservation and loss of spatial factorization. Open: decentralized inference
   over space–time.
-- Hard constraints (next): supports, restricted chains, disconnection under local
-  updates and its repair by block updates.
+- Hard constraints (done): supports, convergence on an invariant support, failure of
+  unconditional convergence, disconnection under local updates and its repair by a
+  block update. Open: a general criterion for which blocks connect a constrained
+  support.
 - Approximate kernels (next): perturbation bounds, applied to the recursive naming game
   with finitely many inner iterations.
 - An integrated demonstrator combining the above on one model.
