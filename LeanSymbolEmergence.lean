@@ -3,3 +3,6 @@ import LeanSymbolEmergence.Bayesian.Posterior
 import LeanSymbolEmergence.Markov.Basic
 import LeanSymbolEmergence.Markov.Convergence
 import LeanSymbolEmergence.Markov.MetropolisHastings
+import LeanSymbolEmergence.Bayesian.ConditionalIndependence
+import LeanSymbolEmergence.Distributed.TwoAgent
+import LeanSymbolEmergence.NamingGame.MHNG
