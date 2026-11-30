@@ -74,7 +74,7 @@ The root `LeanSymbolEmergence.lean` imports every library module and must not im
 
 ## Versions
 
-Lean `v4.34.0` and Mathlib `v4.34.0`, the same pins as
+Lean `v4.35.0` and Mathlib `v4.35.0`, the same pins as
 [LeanGeodesy](https://github.com/yuiseki/LeanGeodesy),
 [LeanGeospatial](https://github.com/yuiseki/LeanGeospatial) and
 [LeanComputationalGeometry](https://github.com/yuiseki/LeanComputationalGeometry), so

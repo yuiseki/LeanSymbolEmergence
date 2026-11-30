@@ -213,8 +213,8 @@ docs/
 
 ## Build and verify
 
-Requires [elan](https://github.com/leanprover/elan). The toolchain (Lean 4.34.0) and
-Mathlib (v4.34.0) are pinned.
+Requires [elan](https://github.com/leanprover/elan). The toolchain (Lean 4.35.0) and
+Mathlib (v4.35.0) are pinned.
 
 ```
 lake exe cache get   # download the Mathlib build cache
