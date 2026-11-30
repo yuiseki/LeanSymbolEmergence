@@ -29,7 +29,7 @@
    ledger by asking Lean. It records what Lean reports; it cannot make a non-standard
    axiom pass step 2.
 
-## Result (2026-11-29, Lean 4.34.0, Mathlib v4.34.0)
+## Result (2026-11-30, Lean 4.35.0, Mathlib v4.35.0)
 
 336 theorems audited. 332 depend on `[propext, Classical.choice, Quot.sound]`, and
 4 on `[propext, Quot.sound]` only (`Examples.Networks.relay_respects`, `Datum.naiveLik_bundle_derived`, `mhAcceptEscape_of_ne`, `Minimal.prior_perm`).
