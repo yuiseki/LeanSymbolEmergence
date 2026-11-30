@@ -10,6 +10,9 @@ weak.linter.unusedSectionVars = false
 [[lean_lib]]
 name = "LeanSymbolEmergence"
 globs = ["LeanSymbolEmergence.*"]
+# Mathlib v4.35.0 sets `requiresModuleSystem`; this library does not use the
+# module system yet, so opt out of the per-import Lake warning.
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
