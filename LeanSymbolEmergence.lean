@@ -38,3 +38,5 @@ import LeanSymbolEmergence.Spatial.FactorGraph
 import LeanSymbolEmergence.Spatial.Field
 import LeanSymbolEmergence.Spatial.Marginal
 import LeanSymbolEmergence.Counterexamples.Limits
+import LeanSymbolEmergence.Distributed.DeceptiveRecursive
+import LeanSymbolEmergence.Counterexamples.DeceptiveRMHNG
